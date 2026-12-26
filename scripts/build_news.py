@@ -476,6 +476,24 @@ footer h2{font-size:1rem;color:var(--ink)}
 .days a[aria-current]{border-color:var(--accent);color:var(--accent);font-weight:600}
 footer p{margin:0}
 .bad{color:var(--soft);text-decoration:line-through}
+
+@media(prefers-color-scheme:light){:root{--bg:#fcfaf5;--ink:#14263a;--line:#dcdad1;--soft:#505e6c;--accent:#18528e}}
+header{position:relative;border-top:3px solid;padding-top:13px}
+header .art{position:absolute;right:0;top:20px;width:24%;max-width:110px;overflow:visible}
+header h1,section h2,.story h3{font-family:"Noto Serif CJK KR","AppleMyungjo",serif;letter-spacing:-.045em}
+header h1{font-size:clamp(2.5rem,11vw,3.5rem);margin:5px 0 12px}
+header .stat{border-top:1px solid var(--line);padding-top:10px;word-break:keep-all}
+.fresh.ok{background:none;padding:0;font-size:.8rem;margin-top:6px}
+#findStory{border-radius:6px;font-size:16px}
+nav.jump{margin-top:6px;border-bottom:2px solid var(--ink);padding-block:0}
+nav.jump a,nav.jump a[aria-current]{padding:13px 8px;border:none;background:none;color:var(--soft);border-radius:0}
+nav.jump a[aria-current]{box-shadow:inset 0 -4px #ef6948;color:var(--ink);font-weight:bold}
+section h2{display:flex;align-items:center;gap:10px}
+section h2:before{content:"";width:6px;height:1em;background:#ef6948}
+.story{padding:20px 0}
+.story h3{font-size:1.19rem;line-height:1.48;text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
+.story p{line-height:1.72}
+.story summary{padding-block:5px}
 """
 
 
@@ -616,7 +634,7 @@ def render_page(now, sections_html, nav, stats, sources_line, days, current, pre
 </head>
 <body>
 <div class="wrap">
-<header>
+<header><svg class="art" viewBox="0 0 116 48" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="58" cy="50" r="28" fill="#ef6948"/><g stroke="currentColor" stroke-width="2"><path d="M0 48h116M12 55h92M25 62h66M42 69h32"/></g></svg>
 <p class="day">{fmt_day(now)}</p>
 <h1>아침 뉴스</h1>
 <p class="stat">{fmt_time(now)} 기준 · 방송사 {stats['outlets']}곳의 기사 {stats['items']:,}건을 같은 사건끼리 묶었어요</p>
