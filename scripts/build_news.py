@@ -447,6 +447,11 @@ nav.jump a[aria-current]{background:var(--ink);border-color:var(--ink);color:var
 section{margin-top:34px;scroll-margin-top:64px}
 .tabs section{display:none;margin-top:22px}
 .tabs section.on{display:block}
+#findStory{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:14px}
+#matches{color:var(--soft);font-size:.9rem}
+#matches:not(:empty){margin-top:10px}
+.searching .jump,.searching .next,.searching section[hidden]{display:none}
+.searching section:not([hidden]){display:block}
 .next{margin:20px 0 0;text-align:right}
 .next a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);
 color:var(--accent);font-size:.875rem;font-weight:600;text-decoration:none}
@@ -502,6 +507,28 @@ TABS_JS = """
   }
   window.addEventListener('hashchange', function(){ show(location.hash.slice(1), true); });
   show(location.hash.slice(1), false);
+  const input = document.querySelector('#findStory');
+  const stories = Array.from(document.querySelectorAll('.story'), el => ({
+    el, text: el.textContent.toLowerCase()
+  }));
+  function search(){
+    const query = input.value.trim().toLowerCase();
+    const words = query.split(/\\s+/);
+    document.body.classList.toggle('searching', !!query);
+    let count = 0;
+    for (const { el, text } of stories) {
+      el.hidden = !words.every(word => text.includes(word));
+      if (!el.hidden) count++;
+    }
+    for (const section of secs) {
+      section.hidden = !!query && !section.querySelector('.story:not([hidden])');
+    }
+    document.querySelector('#matches').textContent = !query ? '' :
+      count ? `전체 섹션에서 ${count}건을 찾았어요.` : '결과가 없어요. 다른 단어로 검색해 보세요.';
+  }
+  input.hidden = false;
+  input.addEventListener('input', search);
+  window.addEventListener('pageshow', search);
 })();
 """
 
@@ -594,6 +621,8 @@ def render_page(now, sections_html, nav, stats, sources_line, days, current, pre
 <h1>아침 뉴스</h1>
 <p class="stat">{fmt_time(now)} 기준 · 방송사 {stats['outlets']}곳의 기사 {stats['items']:,}건을 같은 사건끼리 묶었어요</p>
 {fresh}
+<input hidden type="search" id="findStory" aria-label="전체 섹션 기사 검색" placeholder="전체 기사에서 검색 · 키워드, 방송사">
+<div id="matches" role="status"></div>
 </header>
 <nav class="jump" aria-label="섹션">{nav}</nav>
 {sections_html}
