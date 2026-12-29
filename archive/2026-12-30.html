@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E131A" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="아침 뉴스">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<title>아침 뉴스 · 12월 30일</title>
+<style>
+:root{--bg:#F4F6F9;--surface:#FFFFFF;--ink:#16202B;--soft:#566373;--line:#DCE2E9;
+--accent:#2A55C9;--badge-bg:#E4ECFF;--badge-ink:#1E3F99;
+--ok-bg:#E3F4E8;--ok-ink:#17622E;--old-bg:#FFF1D6;--old-ink:#7A4B00;
+--sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Hiragino Sans",system-ui,sans-serif;}
+@media (prefers-color-scheme: dark){:root{--bg:#0E131A;--surface:#151C25;--ink:#E5EAF0;--soft:#9AA6B4;
+--line:#26303C;--accent:#93B2FF;--badge-bg:#1B2742;--badge-ink:#B9CCFF;
+--ok-bg:#14291C;--ok-ink:#8FD6A4;--old-bg:#33270E;--old-ink:#F2C77A;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));
+padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+header .day{margin:0;color:var(--soft);font-size:.9rem;font-weight:600}
+h1{margin:4px 0 6px;font-size:2.1rem;line-height:1.15;letter-spacing:-.02em}
+header .stat{margin:0;color:var(--soft);font-size:.85rem}
+.fresh{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:var(--badge-bg);color:var(--badge-ink);
+font-size:.88rem;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.fresh.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.fresh.old{background:var(--old-bg);color:var(--old-ink)}
+.fresh button{font:inherit;font-size:.82rem;padding:4px 12px;border:1px solid currentColor;border-radius:999px;
+background:transparent;color:inherit;cursor:pointer}
+nav.jump{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+margin:14px -16px 0;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.jump::-webkit-scrollbar{display:none}
+nav.jump a{flex:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);
+font-size:.875rem;text-decoration:none;color:var(--ink)}
+nav.jump a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+section{margin-top:34px;scroll-margin-top:64px}
+.tabs section{display:none;margin-top:22px}
+.tabs section.on{display:block}
+#findStory{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:14px}
+#matches{color:var(--soft);font-size:.9rem}
+#matches:not(:empty){margin-top:10px}
+.searching .jump,.searching .next,.searching section[hidden]{display:none}
+.searching section:not([hidden]){display:block}
+.next{margin:20px 0 0;text-align:right}
+.next a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);
+color:var(--accent);font-size:.875rem;font-weight:600;text-decoration:none}
+h2{margin:0 0 4px;font-size:1.35rem;letter-spacing:-.01em}
+.story{padding:14px 0;border-bottom:1px solid var(--line)}
+.story:last-of-type{border-bottom:0}
+.story h3{margin:0;font-size:1.06rem;line-height:1.4;font-weight:650}
+.story h3 a{text-decoration:none}
+.story h3 a:hover{text-decoration:underline}
+.lead{margin:6px 0 0;color:var(--soft);font-size:.93rem}
+.meta{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:var(--soft);font-size:.8rem}
+.count{padding:1px 8px;border-radius:6px;background:var(--badge-bg);color:var(--badge-ink);font-weight:600;font-variant-numeric:tabular-nums}
+.when{margin-left:auto;font-variant-numeric:tabular-nums}
+details{margin-top:8px;font-size:.88rem}
+summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.82rem}
+details ul{list-style:none;margin:8px 0 0;padding:0 0 0 12px;border-left:2px solid var(--line);display:grid;gap:6px}
+details .o{display:inline-block;min-width:5.5em;margin-right:6px;color:var(--soft);font-size:.8rem}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--soft);font-size:.82rem;display:grid;gap:12px}
+footer h2{font-size:1rem;color:var(--ink)}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.days a{padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--ink);font-size:.82rem}
+.days a[aria-current]{border-color:var(--accent);color:var(--accent);font-weight:600}
+footer p{margin:0}
+.bad{color:var(--soft);text-decoration:line-through}
+
+@media(prefers-color-scheme:light){:root{--bg:#fcfaf5;--ink:#14263a;--line:#dcdad1;--soft:#505e6c;--accent:#18528e}}
+header{position:relative;border-top:3px solid;padding-top:13px}
+header .art{position:absolute;right:0;top:20px;width:24%;max-width:110px;overflow:visible}
+header h1,section h2,.story h3{font-family:"Noto Serif CJK KR","AppleMyungjo",serif;letter-spacing:-.045em}
+header h1{font-size:clamp(2.5rem,11vw,3.5rem);margin:5px 0 12px}
+header .stat{border-top:1px solid var(--line);padding-top:10px;word-break:keep-all}
+.fresh.ok{background:none;padding:0;font-size:.8rem;margin-top:6px}
+#findStory{border-radius:6px;font-size:16px}
+nav.jump{margin-top:6px;border-bottom:2px solid var(--ink);padding-block:0}
+nav.jump a,nav.jump a[aria-current]{padding:13px 8px;border:none;background:none;color:var(--soft);border-radius:0}
+nav.jump a[aria-current]{box-shadow:inset 0 -4px #ef6948;color:var(--ink);font-weight:bold}
+section h2{display:flex;align-items:center;gap:10px}
+section h2:before{content:"";width:6px;height:1em;background:#ef6948}
+.story{padding:20px 0}
+.story h3{font-size:1.19rem;line-height:1.48;text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
+.story p{line-height:1.72}
+.story summary{padding-block:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><svg class="art" viewBox="0 0 116 48" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="58" cy="50" r="28" fill="#ef6948"/><g stroke="currentColor" stroke-width="2"><path d="M0 48h116M12 55h92M25 62h66M42 69h32"/></g></svg>
+<p class="day">12월 30일 수요일</p>
+<h1>아침 뉴스</h1>
+<p class="stat">오전 12:21 기준 · 방송사 9곳의 기사 983건을 같은 사건끼리 묶었어요</p>
+
+<input hidden type="search" id="findStory" aria-label="전체 섹션 기사 검색" placeholder="전체 기사에서 검색 · 키워드, 방송사">
+<div id="matches" role="status"></div>
+</header>
+<nav class="jump" aria-label="섹션"><a href="#top">오늘의 주요 뉴스</a><a href="#weather">날씨</a><a href="#politics">정치</a><a href="#economy">경제</a><a href="#society">사회</a><a href="#world">국제</a><a href="#life">생활·문화</a><a href="#ent">연예</a><a href="#sports">스포츠</a></nav>
+<section id="top" aria-labelledby="h-top"><h2 id="h-top">오늘의 주요 뉴스</h2><article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335405" rel="noopener">최민희 지역 간 정청래 &quot;김민석 면죄부 준 것…당 통합 지장&quot;</a></h3>
+<p class="lead">민주당 정청래 전 대표가 김민석 대표에 대한 징계 청원 기각 결정을 최민희 전 최고위원의 재심 신청 기각과 비교하면서 &quot;공정하지 않다. 같은 잣대가 아니다&quot;라고 비판했습니다. 정청래 전 대표는 오늘(29일) 최 의</p>
+<p class="meta"><span class="count">9곳 보도</span><span>SBS · JTBC · YTN 외 6곳</span><span class="when">1시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (8)</summary><ul><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915304&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">정청래, 김민석 징계 기각 작심 비판…&quot;면죄부 준 것&quot;</a></li><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1XaFc1V0hHaTNNSHFCY2RnWW1pOVV3MmRCTDFDTkNHT1dYMDBtbWp6N3NWZmh1MlNvelkyZU0tZU4xb2VZN2JTd0dDR2d3MjFNTHVlNGstNDhDbXBkU3c?oc=5" rel="noopener">정청래, 김민석 징계 기각에 &quot;면죄부 준 것...불공정한 잣대&quot;</a></li><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/AKR20261229222746ZOY" rel="noopener">정청래 &quot;김민석 징계 기각은 면죄부 준 것…불공정한 잣대&quot;</a></li><li><span class="o">KBS</span><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE9mZWxGNWNKWnotOUJNeUJ2cFo5c041Ykc2ZlE3MnBOLVpyRm8xTVBRT0J3TTVBQzlnbUdKWVlweFcxejUyakZkUFdfODJuNEFFeUpVbWdRbmc5LURWU1RrOWNVVTNzQQ?oc=5" rel="noopener">공천 가점 꺼내들었지만…‘탄핵 역풍은 김민석 책임’ 쓴소리</a></li><li><span class="o">TV조선</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990253.html" rel="noopener">&#x27;거취 연계&#x27; 거부 김민석 &quot;탄핵 앞장 공천서 가점&quot;…의총선 &quot;책임 회피&quot; 쓴소리</a></li><li><span class="o">MBC</span><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE84QjlTTS1fZ2ZrQVpCRmVILU1uMjA5UGd1OV9LaFRRV0t5RnJUT1Q4YmtWTHJSbWRsazBxSnN0NU9Bb19nRFBlMTZiUmlwck1IV2pUUjBQd3VpRUlnWnFvampMZGNoaWtRMXh2VElob2N6X0ZDUXkzbE9B0gF6QVVfeXFMTVBRVGhGRTROdWlhdGN6ejg4Ni1GOVM1bG5hbWVTMEtmSTM0NTBfY3U3LU9PWFUxbTFJT0VTUktIaExPckFpLXQ3a2dqekE5eDNnSjNfa0toekJjYWRJRkNESHZ6ME4yRmhWaFlWWTNBNlA0eUZiODJIYVE?oc=5" rel="noopener">&quot;공천에 가점&quot; 여론전 독려했지만‥안에선 &#x27;책임론&#x27;</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFBJbEJpUC1jMWxYM2lXNHAybmVGemUzRVNXbzlLaW40T0h5M1lzS0JxRW1DLWVIWWplNFVvVFVsSjZhX2FjaGlRdkRNUzI4ODlDcFR1alRRT08wTWowUnfSAWNBVV95cUxQMEgxLXcxZEwxb3gya25LVnhQX3AyZGNndWpzMTdyUjQ5WGVmVG03UUE0NUlsemttVTNjNUFYVE5jOEFnZGp5V3VBaUN5bEhzblczT29Wd3lPSGxEU0xsa00wTFE?oc=5" rel="noopener">탄핵 앞장 땐 ‘총선 가산점’?…“줄 세우기” 반발</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00006&amp;news_seq_no=5238936" rel="noopener">민주당 의원총회서 터져 나온 탄핵 신중론…&quot;여당 탄핵은 달라&quot;</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335391" rel="noopener">소추 사유 정리만 2시간…&#x27;조희대 탄핵심판&#x27; 시작부터 팽팽</a></h3>
+<p class="lead">조희대 대법원장 탄핵심판 사건의 헌법재판소 첫 &#x27;변론준비기일&#x27;이었습니다. 쟁점 정리 등을 위해 심리에 필요한 사항을 준비하는 절차이고, 이를 토대로 &#x27;변론기일&#x27;에 들어가게 됩니다. 양측은 처음부터 팽팽했습</p>
+<p class="meta"><span class="count">9곳 보도</span><span>YTN · SBS · KBS 외 6곳</span><span class="when">1시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (8)</summary><ul><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFB3aVpvRHQzNjlxeklRSjN1d3BtSURYWHhSd1lWVF9pdkJZV2lEcW94bDQxRmYyODJ1MkhPRjBUa1RUb3pWYWx1NEdOY2VlZC1SeWxOUktHSWg2Zkw4RlE?oc=5" rel="noopener">국회-조희대 측 첫 대면...소추권 남용·판결 공개범위 &#x27;신경전&#x27;</a></li><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915160&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">첫 변론준비기일부터 신경전…헌재는 양측에 보완 요구</a></li><li><span class="o">KBS</span><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFB3TDBOblRNaFhJZ2czUGc4Nl94SV9kMDBvT05OcTBSTnVWTDI5LTVuVy1rbzBPTzVPeS1GSGxPTXpJYzFsTjBYMkpHVnBMZXBkUm80WnJlUlpwUVNGWTVGa1lYUTZDUQ?oc=5" rel="noopener">사상 초유의 대법원장 탄핵심판 첫 재판…이 시각 헌재</a></li><li><span class="o">TV조선</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990237.html" rel="noopener">&quot;조희대 &#x27;6개 소추사유&#x27; 명확히 하라&quot;…헌재, 국회 측에 요구</a></li><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229210304v3U" rel="noopener">국회에 &quot;소추사유 보완&quot;…조희대 측엔 &quot;신속심리 소명&quot;</a></li><li><span class="o">MBC</span><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE1BZ21IS1VvWDY0MzEzek9hY3B1TFNZQ3hJdDJna1NwUTBsaVFVV05RSlFVemJwQmlXeUc2Sk12MHFHV1FybldKNmFUb2ZCZVg1eHRxNnFxUDBjN2cyVHV3X2x4TmhLdDVBUk9jYmozakk2TndkUmFkZllR0gF6QVVfeXFMTnpHRzhUeXEwVW5PVTRiYmVYTmhxTTdQZTdqOE9wVEpDenN1RHB2T1Y3aFMzY05INGhIMlBSZUtvazQ3UDJIalFTT0NYaE4tTUk0RlBYSm9zUHdfbkRfUmhldEs5V0tVWDQyMlNvVzQ4dWVuV3YyUHBxUXc?oc=5" rel="noopener">첫 준비기일부터 정면충돌‥조희대 탄핵심판 장내외 신경전</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00009&amp;news_seq_no=5238939" rel="noopener">접수 19일 만에 첫 대면…헌재, 6개 탄핵 사유 모두 보완 요구</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9QZlNQMEM3TVdLNW1ZbzNvRzhVS2VUWFkzZnpFUmlqSXhqbkxMTll1M2dGN3A2ZVVQRS04MkJ5MEdMekphR0EybnR3cXpaSFNHUkV4SndsZTlES0c2cUHSAWNBVV95cUxPZTU3MjFmTWpZcFRYYVpCeVczbUtPYU1QbGI1VDQ2ZDJ0ZDZrZURNaTZPaF8zMmZPTkVfeDVvNkJ3bVUxRFJLMUpGRmw1UGVsTk9DXzZHeWJFYlhxQTlfcGdfSW8?oc=5" rel="noopener">대법원장 탄핵심판 앞두고 헌재 앞에서 맞붙었다</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335407" rel="noopener">충남대 23년만에 학생총회…대법원장 탄핵소추 규탄 가결</a></h3>
+<p class="lead">국립 충남대학교에서 조희대 대법원장 탄핵소추안 가결을 규탄하는 학생총회가 열려 결의안이 통과됐습니다. 충남대 재학생 2193명이 참석한 표결에서 찬성 2092명, 반대 35명, 기권 66명으로, 95%의 압도적 찬</p>
+<p class="meta"><span class="count">8곳 보도</span><span>JTBC · SBS · YTN 외 5곳</span><span class="when">13분 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (7)</summary><ul><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915317&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">홍익대, &#x27;조희대 탄핵 규탄&#x27; 결의안 가결…98.8% 찬성</a></li><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE45NDl5Tzg2VlYzMUszMV83VHBpaWNrSldJQXBrZDJaaEV0NGFUOTNTZHhzNEhvZU10UW5LZjI0SUxHSS1ST2ZPSUFXR1d1bHI1elFYTlp2TFJsekJtNUE?oc=5" rel="noopener">속보 충남대학교, 대법원장 탄핵소추 규탄 결의안 가결</a></li><li><span class="o">TV조선</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990249.html" rel="noopener">이 시각 충남대 학생총회…충청권 5곳서 동시다발 &#x27;탄핵 규탄&#x27; 논의</a></li><li><span class="o">MBC</span><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE53Z2I3SER4VjlHNTlyblVaZDRjSWJxd1RleGFjNFVvTHVyRG0zaXRnb1hUYXJkRkdsa2MzMjBqbTNidTVlUzdOdHJGTkhvMW5UOUtaNzc4OGFhNFBGcWlLdEN0X3BJYms2Y2pMMkhuSmRWSEdXdU5JWDdB0gF6QVVfeXFMUFhzUWR2TWVvYWF3ZVdDVlhNQ284NnpTbWtEZVZHU3E4LXNySHMyRks0M0s5Mm5YUGNGOG9hNzhuNGQxdXhzLTZFVXBNazFHUkF1Y0pKMzFudmJ5Z05HTzI1TmpOa1RYVzVmVTZ2MEhKWmNyTjFoV2paYXc?oc=5" rel="noopener">종강했지만 학교로‥오늘도 27개 대학 학생총회 소집</a></li><li><span class="o">KBS</span><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFB0OGpXQ0YtUHpzWks3UG5ORjVnLVN4aDhKVWc0WllVVnFfc2tGazE5NlkzZTVnYnh4QlBLZE9KMTgyNUJBYXBYMmUwWkJsSkctb1VJek9Va1RMRE5qdHpWdURFRVVBUQ?oc=5" rel="noopener">탄핵 규탄 나선 대학가…잇단 학생총회</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00009&amp;news_seq_no=5238942" rel="noopener">&#x27;대법원장 탄핵 규탄&#x27; 결의 대학 49곳…총회 무산도 잇따라</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE1BdmZfSEpnRC1wa2lVdlZBazM0ZktWRzZaelZQYWltZVVJZ19sUEY5VnFYNlpaS24zVzRmSk1DY0N2R2YxRzY3VXhMV1VLeURRa3hqVXdSNGROdmhzUGxF?oc=5" rel="noopener">하루 41곳 ‘연쇄 총회’…대학 학생총회 ‘슈퍼데이’</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335402" rel="noopener">이란·우크라이나 전쟁 와중에 또 쿠바 전격 타격…MAGA마저 등 돌린 트럼프의 진짜 속내는?｜빽투빽</a></h3>
+<p class="lead">이란과 우크라이나 전쟁이 여전히 진행 중인 가운데, 도널드 트럼프 미국 대통령이 &quot;수주 뒤 결정하겠다&quot;던 말을 뒤집고 불과 나흘 만에 쿠바 수도 아바나 일대를 전격 타격했습니다. 미 행정부는 공격용 드론 위협을 제</p>
+<p class="meta"><span class="count">8곳 보도</span><span>KBS · YTN · JTBC 외 5곳</span><span class="when">1시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (7)</summary><ul><li><span class="o">KBS</span><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE1UcXh6dUstYkVuNWxjcGNmWmdub1FqV3lucXc5c3RvdnU5bGtZU1FLTjR4emtNeHZvMmpfXy1JSEwxeTRqb3Q3N0ZWcU1FbnpQV2hzUFFFdmpheldzRFp2bDJYcWVsbTdlVFdkblFB?oc=5" rel="noopener">“미 본토 위협” 내세웠지만…쿠바 공습 명분 논란</a></li><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFB2WTlHbHVYam82WUxSMXNjZ1JBUVhDYXZlV2FpYnNNeXlyTnoxc0d0cjJpN2VrTW9NaERjV1NPOWpxUEg0alF4OW80UlR4OVNuOEx1S3g3bkllWnZUMzlscUpOcFdqM19pQndQQjRrTQ?oc=5" rel="noopener">&quot;너네 일이나 신경 써&quot;...트럼프 쿠바 공격 비판에 &#x27;발끈&#x27;</a></li><li><span class="o">TV조선</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990228.html" rel="noopener">김준형, &#x27;美 쿠바 공습&#x27; 규탄…&quot;트럼프 폭주 멈춰 세워야&quot;</a></li><li><span class="o">MBC</span><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTFBxTjlCVC1CNS12R0FNVXFYaUlVY3g4dFVSSTQ2bU04V3JTcVo2aG1Na2EtdWExdUpfcWxHMjJrZlk4NFM3S2lSLVdfOHB1Z3hORkNYNEQ2cnJRVENWQzlMZDZJMmJYc09JckRJQVVDUllWZGZleXN5RkZn0gF6QVVfeXFMTVJzdW9MeHVoUHJ6VWNfOXlfS0hJNThrTzBDNmh0c09xUEloVTJiT202MExuXzJ0b3haODB4U1NzTjJPOU5rM1RRQnlmR0Rub2J1TnZBbFhlYWRycU1IRmtaYk1uTzZDZnkwSGE3UEVRaHpTMEYzZ3ZUdEE?oc=5" rel="noopener">쿠바 공습 명분 논란‥트럼프 &quot;아직 끝나지 않아&quot;</a></li><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008914391&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">중국, 미국의 쿠바 공습에 &quot;무력 사용 반대…공공연한 국제법 위반 규탄&quot;</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFBQTkd6aTR4MlNlMDlQb1JvMl9YQmo0YzJIZk9wdl9MbkNRbHZEVkZadDdpQ2I5WXRIbzRVVGZpSWFOQ1cxREltekYxTEQ5b1p3WHN3XzNxcnUwVzJibWfSAWNBVV95cUxQMHluZkJuNzRuZEtIQ1luUVhUc255eWFpdVFvbDlWOEJUX3NoZVJwc3p3OU41YnRra3BIU0pnWDJOSjFJTHFIeHRjbTRmVEJTTUZLZjF2ck5fekFIR1pzMHEyZnM?oc=5" rel="noopener">‘쿠바 공습’ 프랑스·멕시코 비판에…트럼프 “자기 일이나 신경 써라”</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00008&amp;news_seq_no=5238821" rel="noopener">트럼프 규탄한 미 뉴욕시장…&quot;쿠바 폭격은 명백한 국제법 위반&quot;</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335378" rel="noopener">&quot;가짜뉴스 본격 대응&quot; 지시한 대통령…&quot;돌멩이&quot; 도움 요청</a></h3>
+<p class="lead">올해 마지막 국무회의에서 이재명 대통령은 내년 핵심국정과제로 국토균형발전을 꼽았습니다. 공공기관 지방 이전에 정부 역량을 집중하겠다면서, 한국은행 이전과 관련해 정부가 보복을 하고 있다는 가짜뉴스에도 적극</p>
+<p class="meta"><span class="count">7곳 보도</span><span>SBS · TV조선 · 연합뉴스TV 외 4곳</span><span class="when">28분 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (6)</summary><ul><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915170&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">한준호에 공개 지시한 이 대통령…&quot;가짜 뉴스 챙겨달라&quot;</a></li><li><span class="o">TV조선</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990277.html" rel="noopener">李, 한준호에 &quot;가짜뉴스 대응&quot; 공개 지시…野 &quot;가짜인생 장관이 막을 수 있나&quot;</a></li><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229210653K1D" rel="noopener">이 대통령, 부동산 정상화 강조…한준호에 가짜뉴스 대응 주문</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00006&amp;news_seq_no=5238911" rel="noopener">최은석 &quot;&#x27;가짜 인생&#x27; 한준호에 가짜뉴스 대응이라니…국민이 우습나&quot;</a></li><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBHQ3JBdGxuMkYxLTJrVmo4SUVwQVVMbV91VVRuUDV1QnBidC1BaVQ3X3I1OFFUM0kwUTdNdmhiTUFQcFQxWGNsT2dodDlIeWw2bFhpVG1rWHM0OWtDNS00eVFoZnJHYzFRTXBVV3BUOA?oc=5" rel="noopener">이 대통령 &quot;조직 이기주의에 흔들림 안 돼&quot;...한준호에 가짜뉴스 대응 지시</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5OaUlOMGh0aWNwSVY3dlZGVmdrakdsZ1ktMDRNM1hqZS1TZnlYcTNveFJ2N1ozNGEyemlZd1BQNExDSGthS0xqQUVMaFc0N0tva19waXFkR3VEVDZNZEHSAWNBVV95cUxQeWpaTUZpeHliLVEyUmd3ZGM5Umo0R0ZsWmFQNGRCNGZma2Y1S3ItX1lGTW1KcnozNTNMT1p5SWU3TnhPVHV2eTNDb1ZfNXhfREtlOGtGNzFkQ1JObmNnSmJqUFE?oc=5" rel="noopener">대통령, 한준호에 숙제 줬다…계곡정비·가짜뉴스 대응</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335376" rel="noopener">파견연장·일몰법 3건 통과됐지만…국힘, 나머지 법안에 &#x27;필버&#x27;</a></h3>
+<p class="lead">청해부대 등의 파견을 1년 늘리고 작전구역을 확대하는 파견연장 동의안이 국회 본회의를 통과했습니다. 청년고용촉진 특별법 등 올해가 지나면 효력이 없어지는 민생 법안 세 개도 함께 통과됐습니다. 하지만 국민</p>
+<p class="meta"><span class="count">7곳 보도</span><span>SBS · YTN · 연합뉴스TV 외 4곳</span><span class="when">31분 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (6)</summary><ul><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915168&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">파견 연장 동의안 국회 통과…&#x27;일몰법안&#x27; 연내 처리 위기</a></li><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFA5ZEpvbHB1cWRVV25MYU1kb0ROT1ozZ2FndnUxYjB6eE9CQS1qdU1aVVJJMDNpM1B4RG0wMWZraC02NUM1OGJqU2V6Y0RRTVRuQXFrckdsTkp1U3VUNnc?oc=5" rel="noopener">청해부대 파견 연장안 통과...일몰법은 &#x27;필버 대치&#x27;</a></li><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/MYH202612292105155WE" rel="noopener">파병안 본회의 통과…일몰법 5건은 필버에 발목</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00006&amp;news_seq_no=5238907" rel="noopener">국회, 국군부대 파견 연장·청년고용 일몰법 등 7건 의결</a></li><li><span class="o">KBS</span><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE8zcksyQ0puRzByY0lHUGJCYko2UWVZZ1RTUHJLOWRtWDNCZ2tDaFNPdl9iejJhRlVnSXFPUmloSmpZLW1RYlBXaG1lUG9ISDUyMWNhY3liUGlLRmhNNlRvRjhWaW5YQQ?oc=5" rel="noopener">청해부대 등 ‘파견 연장 동의안’ 국회 본회의 통과</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1rNFl4dU9TMmRhbG9PTkpNVTZLb2FmVGFXNjZUOWtSSlBTc2M0bGdFZG41UDJINXhJMVlRQUtXWEEwUi1HT2xyLXMtNThvUEF0RzdBbHB5TDdWeFNMamfSAWNBVV95cUxOZEZsM1hKSTBiXzhXSS1MVVlxM3NpUlhfbmtZdFpqcGE5U244NnktU1lXa1pvRlZhbzYtWkZlYjBkUTRTaExnN2xHNVllYW9mUmdtb0JrU0ZQRDFYRkZDSXNyLU0?oc=5" rel="noopener">국군 파견연장 동의안·일몰법 3건 국회 본회의 통과</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335339" rel="noopener">서소문고가, 12시간 전 &#x27;사실상 붕괴&#x27; 상태…내부 구조재 96.9% 부식</a></h3>
+<p class="lead">6명의 사상자를 낸 서울 서소문 고가차도 붕괴 사고는 심각하게 부식된 노후 교량과 부실한 해체 공사가 맞물리면서 발생한 것으로 드러났습니다. 도로 바닥을 떠받치던 콘크리트 구조물은 내부 강선이 심하게 부식돼 자체 무</p>
+<p class="meta"><span class="count">6곳 보도</span><span>SBS · YTN · 연합뉴스TV 외 3곳</span><span class="when">36분 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (5)</summary><ul><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915165&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">&quot;실처럼 얇아진 철선&quot;…고가 붕괴 12시간 전 &#x27;위험&#x27; 신호</a></li><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE9WWUwxQXZNYTcwMG81Slg1aUFHallPb0lkNk81QVpxNlkzVEdsdkp0ZHp0bl94ejFoUkJickpEYTUzLXZUMXVoeEdpcjNOdm5yZ1hDZW1EQXpyTHJYc05rWklUb0hmaEQyWVJZTGNpcw?oc=5" rel="noopener">서소문 고가 붕괴...심각한 부식에 철거 방식도 변경</a></li><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/MYH202612291924157HG" rel="noopener">서소문 고가 붕괴는 &#x27;인재&#x27;…12시간 전 위험신호</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE15d2hELXlZdVJtUGZRYmd4RGF1WEV6TDVhYkM0Wjh3SktodWFBSlc5SDgwVU01a2kxNG12Q0NPYWcyYUp6UGJjRnEzTHpCSUhQSG1yWUgxYVh5X1NETVHSAWNBVV95cUxNYVZhMUV4TlZaTksyTTcwN1NTYmV4Ty1wUDRuaUxxSXIxNlNhczJra0hTaVA1aXp0M1VLWjZqVUlHRkVaQkF4SENUNjZpZENGLVJMVzRMSkpCZXQtSXRfdDItbVE?oc=5" rel="noopener">단차 35㎜·강선 96% 부식…서소문고가 붕괴는 예견된 인재</a></li><li><span class="o">KBS</span><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFBrUzAtNm9GUE92ZWVlYUtad2loMXplZ0d0ODV4ZkxVMjFkeUthQ25CSkRFckFmeEhZYkdDX1VEZG00YmNTcnVMZlhzd0RWNWdTaWhxVGJvcVJfaDlYTDJoLUp5eGRUUQ?oc=5" rel="noopener">“서소문고가 붕괴, 노후화와 부실 해체가 원인”</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335263" rel="noopener">이 대통령, 여객기 참사 2주기 “정부 절박한 호소에 답 못해…깊이 사죄”</a></h3>
+<p class="lead">이재명 대통령은 12·29 여객기 참사 2주기를 맞아 “희생자를 온전히 모시지 못하고 유가족 여러분께 또다시 고통을 안겨드린 점, 깊이 사죄드린다”며 초기 유해 수습과 관리 부실에 대해 사과했습니다. 이 대통령은</p>
+<p class="meta"><span class="count">6곳 보도</span><span>연합뉴스TV · MBN · KBS 외 3곳</span><span class="when">1시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (5)</summary><ul><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229230359RJK" rel="noopener">여야, 여객기 참사 2주기 추모…진상 규명 한목소리</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00009&amp;news_seq_no=5238905" rel="noopener">무안공항 제주항공 참사 2주기…&quot;진상 규명하라&quot; 유가족의 절규</a></li><li><span class="o">KBS</span><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9IYmowZnkxRncyV0pfWVZtS2czOFc3azRRcllNbWxXR3VyU0xUZmpGcmliR3lXdWxpc202V1doQzV4YUxJNHJ4TjJILUQxYzBSb09GLW9uMWZWUW8?oc=5" rel="noopener">여객기 참사 2주기 기억식…대통령 “유해 수습 부실” 사과</a></li><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE8tYUE2OC1ZU3d1anJMQl9UY0dyQ19WS0FRalpVVnRBWFFPQnJLRUhmX3hpcThmdUV0QjVZZlFCYmZVQ05YeDkxZ0dtMHhBUzdQVmg4MWpvOTUwa0ViYVJ0VUtQNUtBR282SGNZZGc4UHA4VXByNGc?oc=5" rel="noopener">제주항공 여객기 참사 2주기...&quot;보고 싶다, 그립다!&quot;</a></li><li><span class="o">MBC</span><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE5SUHV5aEpOajA5Yk5RSlhRSkNJTktJcVlfZndXRHc1Z2lKakJ2WHM0X3hidGMxdU80NktxcmZVUjBRT25GYVBIRlN3YWRwd3ZEcmFHQVFpUmlnOEVtaHMtaW12dmxVYWFlbmZSYVpNQVV1S2xHUUJkS0pB0gF6QVVfeXFMUEpPSTc1aGtmclRjalRMVFVKcjFNcVloQW5RUzhLUUZlOWR2VGE1TFpZMnBLQl9hZl9lNnJqUk9PeThnT2ZhV0JuVTlHUzdheVV2VGNGVnRIYkVYdGZ2dHlHYjlGTVNSZ0U0ZnF0czBGYzZsMEdTa2R6YVE?oc=5" rel="noopener">&quot;우리 하늘은 안전한가&quot;‥여객기 참사 2주기 기억식</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335386" rel="noopener">심의위 권고에도…&#x27;홈플 사태&#x27; MBK 김병주 회장 불기소</a></h3>
+<p class="lead">홈플러스 회생사태에 대한 최종 수사결과가 나왔습니다. 서울중앙공소청은 MBK파트너스의 부회장 등 7명을 기소했는데, 최고 의사결정권자인 김병주 회장은 혐의가 없다며 불기소 처리했습니다. 사건심의위원회가 김</p>
+<p class="meta"><span class="count">6곳 보도</span><span>연합뉴스TV · KBS · JTBC 외 3곳</span><span class="when">1시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (5)</summary><ul><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229225943UoI" rel="noopener">&#x27;홈플러스 사태&#x27; MBK 7명 기소…김병주는 빠져</a></li><li><span class="o">KBS</span><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE05WEtObmZFZ29LQ29ZV1dtWWVmeHhES291bHVMM2NOcVFrTGg5cThCc2VQMVRqQkJNVnhEd0hLVmk3RGt6MElVdmVDLUc5TUNiS3I5LXprOWtXS1VTNmFQaHo5TWZUdw?oc=5" rel="noopener">‘홈플러스 사태’ MBK 경영진 7명 기소…‘쏙 빠진’ 김병주</a></li><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE80ZU1zbm5hZVVaNGc3NUxBc3JMWEFLMFBlaFlNUmd5dTNzdnZYSDh2TXk2bTJUMElIQjBXWlducHJGa21hXzBrZGoyN1lYajB2RGI0eVBYcVhyZGplNGN5cW1tUmJHWGpQLWN5WmhCNA?oc=5" rel="noopener">&#x27;홈플러스 사태&#x27; MBK 경영진 기소...김병주 회장 제외</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00009&amp;news_seq_no=5238894" rel="noopener">&#x27;홈플러스 사태&#x27; MBK 김병주 불기소…부회장 등 8명 재판 넘겨</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE56bnJ6cWRVaXJDeFNjN0RhcmxyMm52bE9qcDkwRVMtQ1ktTmM1Y0xFR0piZUhicGR6c0RWOEJMSTVYVElpbzF2UWMyalFMNXZkU3R5UENadGVlSnNpenA0bUdQRdIBY0FVX3lxTE56bnJ6cWRVaXJDeFNjN0RhcmxyMm52bE9qcDkwRVMtQ1ktTmM1Y0xFR0piZUhicGR6c0RWOEJMSTVYVElpbzF2UWMyalFMNXZkU3R5UENadGVlSnNpenA0bUdQRQ?oc=5" rel="noopener">[속보]‘홈플러스 사태’ MBK 부회장 기소…김병주 회장은 ‘무혐의’ 처분</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990269.html" rel="noopener">사륜이라고 안심하다가 &#x27;꽝&#x27;…눈길 미끄럼사고, 전륜보다 30%↑</a></h3>
+<p class="lead">최근 전국 곳곳에 큰 눈이 내리면서 도로 곳곳이 얼어붙었는데요, 네 바퀴가 모두 구르는 사륜차는 눈길에서 상대적으로 안전하다고 여겨졌지만, 오히려 사고 위험이 가장 높은 것으로 나타났습니다.왜 그런건지 이낙원 기자의 보도입니다.</p>
+<p class="meta"><span class="count">6곳 보도</span><span>YTN · KBS · TV조선 외 3곳</span><span class="when">1시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (5)</summary><ul><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9yS0R2R0lCa2JVOTR6UUk1NUNkSmRpSkNNUml2ejRPNjdqMEtCUzRYNFVELWtudDRBU0EzUEJBNC1vNjJnSzFWem5RdWgxWS1Dd0tsa0h2cGtraUV1X1E?oc=5" rel="noopener">빙판길 사륜구동 차량 사고 최다...&quot;과신은 금물&quot;</a></li><li><span class="o">KBS</span><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE1FSkFXRFhGTld0RWhSYVJJQ3prWkxfMEs4ZlYxWVlXd1VITWpUWjZfaUN4eXFld1N3OURNNEhnTXRzSW5kRTE4SzhpOFZRcXNadDRsTkwzQi1WbWpTWlZkTFhQTy15Zw?oc=5" rel="noopener">눈길에 믿었던 사륜구동…“빙판길 사고율 1위”</a></li><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915174&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">&quot;눈길 안전할 줄&quot; 믿었다가 날벼락…사륜구동 뜻밖 결과</a></li><li><span class="o">MBC</span><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE50ZlJ5b3dMdUFoWE40b2ZBRUlyUzNwaXV5Z1prVm9KR0JPclR2Tk5EX29iZDFDbFptSHlFa3Vpc3JoN2lDYmtmTzdzQkZuM3ZhcHpYbFUySlBaRE8tVjQ5OTdfOWh6VU84eWlXQmpoSVBGdGFURWxhVkJB0gF6QVVfeXFMTzhqZVhPSHZqZXJ6OGMycElydkZIOTI4ZnhxN0o4b1RrYUFIVE56UHlkZm91VkZTZDg2ejVtd1dsbkNZNk5XRks4Tm0xV3hlX1BGLVJRZExsZEpwNzVxdG5MX3FuRmNUdUtjUFVpUDZfMmtNTk96RlJxSXc?oc=5" rel="noopener">사륜구동도 빙판길 사고엔 속수무책‥&quot;성능 과신하지 말아야&quot;</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00003&amp;news_seq_no=5238922" rel="noopener">&#x27;사륜구동이니까 괜찮겠지&#x27; 했다간 큰일…빙판길 사고율 1.3배</a></li></ul></details>
+</article><p class="next"><a href="#weather">다음: 날씨 ›</a></p></section>
+<section id="weather" aria-labelledby="h-weather"><h2 id="h-weather">날씨</h2><article class="story">
+<h3><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229200450xzo" rel="noopener">내일 아침 영하권…모레 눈비 오고 매서운 한파</a></h3>
+<p class="lead">내일(30일)도 전국 대부분 지역의 아침 기온이 영하로 떨어져 춥겠습니다. 올해 마지막 날인 목요일에는 전국에 비나 눈이 내리겠는데요. 새해 첫날에는 또 매서운 한파가 찾아옵니다. 임하경 기자입니다. [기자] 두툼한 외투로 몸을 감싼 시민들이 광장을 오갑니다.</p>
+<p class="meta"><span class="count">9곳 보도</span><span>연합뉴스TV · TV조선 · SBS 외 6곳</span><span class="when">35분 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (8)</summary><ul><li><span class="o">TV조선</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990287.html" rel="noopener">경기·강원 &#x27;한파주의보&#x27;…올해 마지막 날 전국 눈</a></li><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915183&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">경기·강원 북부 한파주의보…모레 전국 눈·비</a></li><li><span class="o">MBC</span><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE5CcHRGSEczdUJBcE4xaTJkdEI5VnhveFJaNm5IVjNRbVRXYnNFZmE2SmQ2b01LOS1UdkhQWXVpalE1bzlpSG80NVdoellHbXVhbGV2TmF4djUyTWt1Y1ZuSkNZYk14M1dVVXFlbnRPQUJtclNKY0E5ZXJB0gF6QVVfeXFMUEM4TWlOZ1p1R3RJazBIZHBZU0ZjM1Q2Rkd6alF3RFpzQWkyMzQyaUFMeUFqcXhpSXhkZ094c1BHRUxmSmE5a3R3RHhkWmZDM0JzakpBdUNlbmd2RmdmUnV6d3U2ZWFXWGI3TVNhbnYzb0N6X3hGNDltUkE?oc=5" rel="noopener">내일도 예년 수준 추위‥올해 마지막 날 전국 눈·비</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00009&amp;news_seq_no=5238947" rel="noopener">올해 마지막 날 전국 비·눈 …새해 첫날, 서울 -12도 한파</a></li><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5YUjNuaXJSMVluNElnMlRITmdfQncySzhGNEI0clBJTzVfVVFkVlZDWGFsVHB6V3NNRlY3b2RCMzY5eUlVUzY1M3NHaHlza3R0dFBSRENTVmNJaTFVTXc?oc=5" rel="noopener">내일 아침 한겨울 추위...큰 일교차</a></li><li><span class="o">KBS</span><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFBvdzllQ2NlM2JNdG1CMWx3aFRkOTQ0NDR0Mm1OR2NxRmI4VHRNTFpFemh4T3VIZjVyVDNlWDh6MlNjR3dsUlJyc093LWk2U0hHSGFjYkxGS1o2SldWeXV5OG5qVjMtZw?oc=5" rel="noopener">내일 이맘때 겨울 추위…목요일, 추위 부르는 눈·비</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1GVjhrR2UyMlNnUExQRmNrbEFKLU0xblRLMWRNRHVWdEFJUEdYZTluQTI1LXRtdmxhNktVU3M0RURBd3RvTkU1SWdlcDU0dmFnNlZVUXNVbVpYc3RWWUHSAWNBVV95cUxNTnpXb2pndjJneU5WSDhSc1R1b05yX2lrd2xPYjJBVnVGaUlwZi1fSzlibWQ2c2Vnbnp5S3BxbVNLcDJBaVJvNEJjREhQbUpjMTBZdVBNS0hFd09lNHgwRGZjZHc?oc=5" rel="noopener">세밑 서울 최대 5㎝ 눈…새해 첫날 체감 -19도 ‘매서운 한파’</a></li><li><span class="o">JTBC</span><a href="https://news.jtbc.co.kr/article/NB12335208" rel="noopener">전국 대체로 맑음…추위 계속, 빙판길 주의</a></li></ul></details>
+</article><p class="next"><a href="#politics">다음: 정치 ›</a></p></section>
+<section id="politics" aria-labelledby="h-politics"><h2 id="h-politics">정치</h2><article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335243" rel="noopener">&quot;방해·장애물 너무 많다&quot;...&#x27;지지층 결집&#x27; 호소한 이 대통령</a></h3>
+<p class="lead">이재명 대통령이 &quot;국민과 함께 꾸었던 억강부약 대동세상의 꿈을 이루기 위한 실천을 해야 한다&quot;며 &quot;해야 하고 할 수 있는 일을 하지 않는다면, 할 수 없다면 대통령을 할 이유가 없다&quot;고 밝혔습니다. 이 대통령은 오</p>
+<p class="meta"><span class="count">6곳 보도</span><span>TV조선 · 채널A · 연합뉴스TV 외 3곳</span><span class="when">2시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (5)</summary><ul><li><span class="o">TV조선</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990251.html" rel="noopener">지지층 결집 나선 李 &quot;돌멩이들 도움 필요&quot;…국면전환 시도 해석</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9OWmJtdDhRb1ZKOEtmMEp4dEo0RE81aXUwcDdLTXpCY2VsSmYwTEdkQk5aMC1oM2FMVUlCSkNfSjF0QTdJZV9wbFNhekZidEU5bXFJX0xKZzBOM0drT3fSAWNBVV95cUxOTXR3NDc3dlhja0hYc01talVLd3pFcjlHMk4zQl9GZi1yOU1xZW9YaVRRWlVGSUhJbkZsZmNhYndHWC1iSkJFczRvSmNGQkdwTC14UHRZbzdfT2RjQ2s5Z25zS28?oc=5" rel="noopener">이 대통령 “돌멩이 도움 필요하다”…무슨 뜻?</a></li><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/MYH202612291921104vw" rel="noopener">이 대통령 &quot;돌멩이 도움 필요&quot;…지방이전 정면 돌파 의지</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00006&amp;news_seq_no=5238929" rel="noopener">&#x27;돌멩이&#x27; 언급한 이 대통령 &quot;장애물 너무 많다&quot;…&#x27;지방 이전&#x27; 지지층에 까지 호소</a></li><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE42bi11Sy1vbkdfWGpLMzZEbzNlbGJ1Z1dCTHRCVUhZWGVtT25uQWE0U21TWTdUalh2RV9qVU9JYTQ5LUtkR2c2ZTl1Q1ktQlAwZWZYNUF3NTFUVHoyb0tEblB2aXEybmgwZ2pQN0Y4S1ZXRU45LWc?oc=5" rel="noopener">이 대통령이 도움 호소한 &#x27;돌멩이&#x27; 정체는?</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335400" rel="noopener">이 대통령 &quot;월급쟁이 유리지갑 지켜야…&#x27;스텔스 증세&#x27; 끝&quot;</a></h3>
+<p class="lead">이재명 대통령이 소득세 물가연동제 도입에 따른 감세 효과와 관련해 &quot;2조6000억원만큼 월급쟁이 유리지갑을 지켜주면 그만큼 노동자 소득이 늘어나고 양극화 완화에도 도움될 것&quot;이라고 밝혔습니다. 이 대통령은 오늘(2</p>
+<p class="meta"><span class="count">5곳 보도</span><span>연합뉴스TV · SBS · JTBC 외 2곳</span><span class="when">1시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (4)</summary><ul><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229231110RAE" rel="noopener">소득세 과표구간 상향…식대 비과세 25만원으로</a></li><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915176&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">유리지갑 터는 &#x27;스텔스 증세&#x27;…정부, 과표 구간 손질한다</a></li><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFB0LUZJeWEwRDBvdUhGeVdFVk9rYmVfZzRpSlBVSmRoLWJIN3dJMFVTLWgyWUZsTUNRVkdIZXVabFotUjNrS2JEUWh5S3pOZXczeXoyS3Znb0tMTGtKZGg4M3hnME5EeUxmaDdXamZQUQ?oc=5" rel="noopener">직장인 &#x27;스텔스 증세&#x27; 손본다...소득세 과표구간 조정</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1Tc3llY2RRSm1mNTdxOU1oUGpKUDhUNHk4cklJVmNzM3UyUHc0aUQwQ2ZBSHRhVndOSWNPSXMtTm1neWN1aVoyLVZhZVZjNm1nQ3pNWUlLQ2g2UENRZnfSAWNBVV95cUxOdDhwXzdxakxjckNsUEgxSG10NDNzekRWLVhzdTBTV1YySXo5QVNvZS0xZFRTd1k0SV9BX3FhZ1NfZEt3T1lHeDFxRGFqZjJuN1A3bmQtMm5hUVVnNU9sQmFpUTQ?oc=5" rel="noopener">월급쟁이 ‘유리지갑’ 숨통 튼다…내년 식대 비과세 25만원·세금 구간 상향</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335282" rel="noopener">&quot;탄핵반대 집회 학생 파악하라&quot;...강원 교사들에게 온 지시</a></h3>
+<p class="lead">&quot;담임 선생님은 학생 중에 탄핵 반대 집회에 참여하는 학생이 있는지 파악해 주시기 바랍니다&quot; &quot;본교의 학생 중에 선생님들에게 청소년 교복행진 참여 의사를 밝힌 학생이 있으면 연락 주세요&quot; 강원 지역 일부 교육 당</p>
+<p class="meta"><span class="count">5곳 보도</span><span>YTN · TV조선 · SBS 외 2곳</span><span class="when">1시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (4)</summary><ul><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9POTUwc0JobVRKVFllNmkzOXNfcWhOR3pmVXR2aDJRQmE4TlhkdGs1TExvbDl1ZFFTUUJ5LVRRRUFpbmxIUmp1N3RxZy12RjZ4RU4xQlRLQlNtdW53MFE?oc=5" rel="noopener">나경원 &quot;춘천·화천교육지원청, 반탄 집회 학생 파악 정황&quot;</a></li><li><span class="o">TV조선</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990279.html" rel="noopener">나경원 &quot;반대 집회 학생 파악은 사찰&quot;…강원교육청 &quot;안전 조치 차원 안내&quot;</a></li><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008914680&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">&quot;탄핵반대 집회 참여 학생 파악해달라&quot;…교사 단톡방 공지에 &#x27;사찰 의혹&#x27;</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00006&amp;news_seq_no=5238833" rel="noopener">나경원 &quot;강원 교육지원청, 탄핵반대 집회 참여 학생 파악 시도…명백한 사찰&quot;</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335317" rel="noopener">학생 90.7% &#x27;유담 임용 규탄&#x27;에 유승민 &quot;감사원 발표 모두 사실이라는 전제&quot;</a></h3>
+<p class="lead">딸 유담 교수의 임용 과정을 규탄하는 인천대 학생총회 결의안이 90.7%의 찬성으로 가결되자 유승민 전 의원이 입장을 밝혔습니다. 자신이 퇴직교수에게 연락한 시점은 1차 심사 결과가 발표된 이후라며 감사원과 경찰을</p>
+<p class="meta"><span class="count">5곳 보도</span><span>JTBC · SBS · MBN 외 2곳</span><span class="when">3시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (4)</summary><ul><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008914949&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">&#x27;유담 임용 규탄&#x27; 90.7% 찬성에…&quot;죄 억지로 만들어&quot; 유승민 정면 반박</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00009&amp;news_seq_no=5238901" rel="noopener">&quot;이게 공정이냐&quot; 인천대생 &#x27;유승민 딸 교수 임용&#x27;도 규탄</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5HNW1YbWtmTXNuWi1PcG5nd0M4MUFEaGkyY0FxMEEtMzV4Y2NLLUt3aU1LQW5GNjZqcmQ1c0xjX25IaU1Va1V1T3BWTDlkalN5bEMwQ1F3U2hpYU1ETlHSAWNBVV95cUxOYVdRSHllQ2xEMm5LM2ZyRDJvMXRNaWR5WlhmY2s5QnBqVUx6S3JUR05SbFlZbHRJRGd5OUhweTJ2ME4yejJyVHI1OGtrQ19TbHYwbEtoaEFSdUlXNEpkOUs5Vms?oc=5" rel="noopener">유승민, 딸 임용 논란 정면 반박…“반드시 결백 밝혀낼 것”</a></li><li><span class="o">MBC</span><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE5WUkZMcDdoMjl2MUdwQnRjVHM2VUtsLW5BLTFnUHFrRzM0U0xtRUs1SDJqbUF2RGFvVVJSSTlpZzRLdVRyS1pESS15OE16WTZoaTJ4XzVFNUpVQVB4Rm1qSFptRG5OaG9vQmpQOTk5NHdiemROWnBTUm9ZY9IBe0FVX3lxTE9WY3ZWM1ZQN0lKRWtEMHdVOVpfMDZKWFA1bHZVUTVfWkRhOXdjeF9JZW93MkFhSWtWNGMyTXBRSE5tb2EySFdsd2JwcnJVcS11M2kwMnBVWVpDUFB2UUlZSUYtN1hUc0FiZ0Y3VzY0VEl1T2p6LXA1d0RLdw?oc=5" rel="noopener">&quot;이게 공정이냐&quot;‥유승민 딸 &#x27;교수 유지&#x27; 분노</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335265" rel="noopener">박정훈 &quot;장동혁 사퇴가 가장 강력한 대여 투쟁…&#x27;사퇴 촉구 결의안&#x27; 채택해야&quot;</a></h3>
+<p class="lead">친한계 박정훈 국민의힘 의원이 &#x27;장동혁 사퇴 촉구 결의안&#x27;을 의원총회에서 채택해야 한다고 주장했습니다. 박 의원은 오늘(29일) 오전 CBS 라디오 &#x27;박성태의 뉴스쇼&#x27; 인터뷰에서 &quot;장동혁 대표가 빨리 사퇴하는 것이</p>
+<p class="meta"><span class="count">4곳 보도</span><span>YTN · 연합뉴스TV · JTBC 외 1곳</span><span class="when">2시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (3)</summary><ul><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBMSnIySS16S1dLVFNoZFB6VkdRbDBwamZmRzFtRFNENFdjWXF1dDR6VFY5VXMwWVRNcDlDTmlCd0tDbFFldWRZMDBQb0tHWXFVX3dTZ1RYSDVDckhKVm1HNElWRUU2YkhNMDl6UzFBcw?oc=5" rel="noopener">&quot;기각시 정계 은퇴&quot; 대여 공세...내부선 또 장동혁 퇴진론</a></li><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229191906tR4" rel="noopener">&quot;탄핵 반대&quot; 野 십자포화…장동혁 사퇴론 계속</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFB5d2JTSGdMWXJHMk9HUDN1bGVzZEFUMmJCRjREMXBlajJaNW9BNWVfSDZJbGcxV3g1NzNUWmdlbUNwYTYwOVFiOWg5Q0p2TUFrV3l6QUxSUHlWcnlTNkHSAWNBVV95cUxNNUpuQlhmcnNCN2g0Mmd0ZFlqOGNSdTFybGlSaGZDRm5NNFc1dENpRjJ1LVVuZFpXay1rcXJTb1FHV1c5NG5sNjB5LUhtLTFKSkdRUHRld3lGLVFOb280OXNCUTQ?oc=5" rel="noopener">주호영, 장동혁에 대표직 사퇴 요구…“비대위로 대동단결”</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335224" rel="noopener">외교부 &quot;쿠바에 있는 우리 국민 20여명 모두 안전 확인&quot;</a></h3>
+<p class="lead">미국의 쿠바 공습 직후, 현지에 머물고 있는 우리 국민 20여명의 안전이 모두 확인됐습니다. 외교부는 어젯밤 10시쯤 유병석 영사안전국장 주재로 주쿠바대사관과 본부·공관 합동 상황점검회의를 열고 현지 상황과 우리</p>
+<p class="meta"><span class="count">4곳 보도</span><span>연합뉴스TV · MBC · 채널A 외 1곳</span><span class="when">3시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (3)</summary><ul><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/MYH202612292113580sc" rel="noopener">미국, 쿠바 여행경보 격상…여행자제 권고</a></li><li><span class="o">MBC</span><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE91QWI2cWYwN3pTVHQ2R1JTWnpmNDNpVVR3UjRDSlBZQ01aRWN0dDZlOEROdU1vNHNPaG15Q0otY3dZdlJQVnppSEtzdzcweVFvQVlUc2FybV9MV3pxMFZBcUFhOEhZczdwQTJUU0NXZl9CdjdHa1h6aFRB0gF6QVVfeXFMUHAtNkhVb2R1YTNVNGFjUHBkMWJzZmViOGpxeEdHZFZhOWtVaWVaS1ZpM3VHZG5pQXB0ZFhTamljR1k1RTVxS2lTWXN1d0FNUnQ2WnY5aUp6dGp2OTRWVHFCT2dCWHZWSGJVODNmeWdaekN3bjNzNU9JN0E?oc=5" rel="noopener">&quot;쿠바 교민 모두 안전&quot;‥ 여행경보 &#x27;출국 권고&#x27; 격상</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5udElCVVR1U01ibUJsTkdPeG9sR3VoUVF4VWU2RE1vMXZtZ2laRzM0WTg1dkdFbGRINFFJdEpjN0pYM3hOUGczdS0tMWZxdzhYdFFfWlBwOVd3b2ZqUXfSAWNBVV95cUxQYkRId2hTTFZTUC03ckNtNzZTRE9VUjRaRkZRU0hZZ1VVM2IwemZRdmE1a1NsR0dVSWoxX3N5VnpPTEF4cDE5Yl9sMFZNZmVZbnlQeGhKdVpqN2RRNGdHc0RYUWc?oc=5" rel="noopener">외교부 “쿠바 내 우리 국민 20여 명 모두 안전 확인”</a></li></ul></details>
+</article><p class="next"><a href="#economy">다음: 경제 ›</a></p></section>
+<section id="economy" aria-labelledby="h-economy"><h2 id="h-economy">경제</h2><article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335366" rel="noopener">한은 &quot;두 차례 반대의견&quot;…정부는 &quot;충분히 소통했다&quot;</a></h3>
+<p class="lead">이런 가운데 금융권의 반발은 이어지고 있습니다. 한국은행은 두 차례나 반대 의견을 전했는데 정부가 일방 발표했다고 주장하고 있습니다. 정부는 이에 충분한 소통과 검토를 거쳤다고 반박합니다. 금융기관 노조들</p>
+<p class="meta"><span class="count">3곳 보도</span><span>YTN · JTBC · SBS</span><span class="when">1시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (2)</summary><ul><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFBRU0YtY3c2aE5oRnYxVlBaTHloRTJabWcwUFQxNTllQmx5MEYta1JfeEM4VXpFeWdsV20tcFhIZWhHY3RWNjU3OGhYZl8yTEt3M0V0eVpCTllYV1JFdVE?oc=5" rel="noopener">한은 &quot;정부에 &#x27;지방 이전 반대&#x27; 두 차례 의견 전달&quot;</a></li><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008913538&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">한은 이전은 보복 조치?…정부 &#x27;강력 대응&#x27; 경고</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335356" rel="noopener">직장인 &#x27;세금 부담&#x27; 줄인다는데…내 연봉이면 얼마나?</a></h3>
+<p class="lead">안 그래도 직장인들은 유리 지갑이라 세금을 많이 뜯기는데, 물가상승 때문에 세금이 점점 늘어난다는 불만도 크죠. 정부가 직장인들이 일을 해서 번 돈에 대한 세금 부담을 줄이기로 했습니다. 연봉 7000만원</p>
+<p class="meta"><span class="count">3곳 보도</span><span>TV조선 · JTBC · 채널A</span><span class="when">2시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (2)</summary><ul><li><span class="o">TV조선</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990271.html" rel="noopener">&#x27;직장인 세 부담 낮춘다&#x27;는데…&quot;연봉 8500만 원은 세금 55만 원 줄어&quot;</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE82bEJoUElpRjVvWEhoOXNITWJHelk5UkplNnFHRUZFYVRoR2wwVjJsVjJScmtLS19ReWJpUHNTT0hrSWVyVk9oTGVuQ0lpOGUxLXJTa1FCdVM1MXM3clHSAWNBVV95cUxNdVVLOWpTbFZ3c2NJLWZyX2lQTi0wMnFXaThzTV9yaWRfUXFMQmFGWHJkdWEzUEw1OE1Fb3hGck9YM0x2N192VlE0OGpFTXhJdmRoMVlIeS1DZDBaY2lCRTRwbmM?oc=5" rel="noopener">연봉 8500만 원, 소득세 55만 원 덜 낸다</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE0wRTlBbGVXUjJ5blZxbEk1elNOdFhmRGtzc094ZVZOSllUcUhtNDdza2JGY25NWkVGM1doSVBRaVk1WUNXT3FnMUp0RHJreVIwd1Z5OWFpdWRQd1BDaEtPSnU3YkFLZVdRRmxuMkVCd3BMNEpyNzVoTWxB0gF6QVVfeXFMT24zOHE4cVMzSjE0ME9Lb1hWRUlzWGNXbFhDSlVIb010cjgxSktRbEY2cTVVT19HN254WWZrUVFOUS12cWN6WXVjaXo3ckdDaVpiMnA5UnZFaDhaNF85U3pRU1dpVGlQMTNyT3d2MTlCcXBwSU5VX29NMEE?oc=5" rel="noopener">카카오클라우드도 뚫렸다‥개인·접속인증 정보 유출</a></h3>
+<p class="meta"><span class="count">2곳 보도</span><span>YTN · MBC</span><span class="when">1시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (1)</summary><ul><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1KQ1BPbGl2aWZ3WjZKVTRsbGM5VDlfN1pjQmNQdjhISVlGWEgzdW9ZVzBHOC1kb0xZSTV2X2VZSkZDM3VtUWtiVG5PdEM1YURYU2k0T0dfNWpuYzlSUGc?oc=5" rel="noopener">카카오클라우드 해킹 피해...접속 인증번호 등 유출</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://www.yonhapnewstv.co.kr/news/AKR20261229202109Q5M" rel="noopener">대한의사협회, 홈페이지 해킹으로 회원 개인정보 유출</a></h3>
+<p class="lead">대한의사협회[연합뉴스 자료사진. 재판매 및 DB 금지][연합뉴스 자료사진. 재판매 및 DB 금지] 대한의사협회(의협) 누리집이 해킹 공격을 받아 회원 개인정보가 유출됐습니다.</p>
+<p class="meta"><span class="count">2곳 보도</span><span>연합뉴스TV · SBS</span><span class="when">4시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (1)</summary><ul><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915073&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">학술연구정보서비스도 해킹 피해…회원 개인정보 유출</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229200710Qo1" rel="noopener">관세청, 수출입실적 조작 등 무역범죄 무더기 적발</a></h3>
+<p class="lead">올해 적발된 수출입 실적 조작 등 무역 기반 재정·금융범죄가 4,666억 원에 달했습니다. 관세청에 따르면 이중 절반에 달하는 2,639억 원은 지난 9월 출범한 특별수사단이 넉 달간 집중 단속을 벌여 적발했습니다.</p>
+<p class="meta"><span class="count">2곳 보도</span><span>연합뉴스TV · TV조선</span><span class="when">4시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (1)</summary><ul><li><span class="o">TV조선</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990232.html" rel="noopener">300원짜리 부품 부풀려 코스닥 상장…관세청, 4천억 원대 무역범죄 적발</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335394" rel="noopener">같은 콜센터 쓴 오뚜기·매일·삼양사 등 식품업체 줄줄 해킹</a></h3>
+<p class="lead">오뚜기와 팔도, 매일유업, 삼양사 등 국내 주요 식품업체에서 잇따라 고객 개인정보가 유출된 것으로 확인됐습니다. 이들은 모두 같은 콜센터 솔루션 운영업체를 이용했는데, 해당 업체의 서버가 해킹당하면서 피해를 봤습니</p>
+<p class="meta"><span class="count">2곳 보도</span><span>연합뉴스TV · JTBC</span><span class="when">4시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (1)</summary><ul><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/AKR20261229195145O6b" rel="noopener">&#x27;동일 콜센터&#x27; 오뚜기·매일유업 등 식품업계 줄줄이 해킹</a></li></ul></details>
+</article><p class="next"><a href="#society">다음: 사회 ›</a></p></section>
+<section id="society" aria-labelledby="h-society"><h2 id="h-society">사회</h2><article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335380" rel="noopener">&#x27;세무냥이&#x27; 여친이 공범이었나…연루 정황 잡고 압수수색</a></h3>
+<p class="lead">일명 &#x27;세무냥이&#x27;로 불렸던 한모 씨, 그의 여자친구에 대해 경찰이 강제수사에 나섰습니다. 세무사 시험 당시 AI 부정행위를 자수한 한 씨는 줄곧 단독 범행을 주장해왔지만, 경찰은 40대 여자친구가 연루된</p>
+<p class="meta"><span class="count">6곳 보도</span><span>JTBC · SBS · MBN 외 3곳</span><span class="when">3시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (5)</summary><ul><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008914825&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">경찰, &#x27;세무사 수석&#x27; 연인 주거지 압수수색…부정행위 공범 혐의</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00009&amp;news_seq_no=5238945" rel="noopener">&quot;공범 없었다&quot;던 세무냥이…경찰, 연인 자택 압수수색</a></li><li><span class="o">MBC</span><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9YbGdFdVo5OTZQUHNrUXotSHlwRXdsZHRscWlsZEhQYVVJMnpzRXo3WnFiMmh0ZHc0Q2xNX0ltdm8yWEVuV3RyNFVoME1iLWtHeHByNzhueEV3R0pKVXF0aHY2blE2T2N50gFoQVVfeXFMTU5nUEFSUlJYbTV1WW9pTnp1SWhoWEZYNC0xbHhpbjdPQXFWNEdvalRtc3N3Z1NWa0EyeEVoZnNhOU1XaFJWOHJjaHptNXF0QXNWWUkyd21LVnlUZUoxUnEzcGloT0NZc2w?oc=5" rel="noopener">“공범 없다”더니 여자친구 압수수색... 관세사 수석은 남편까지?</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE14U0EwQkkxVFpodC1nMksteVVBQW1jQmxOUTQxOEJkYU9Ka3k3aEtiaG83RlJyUEhJbHE3VHJxTVkycmpKNXJ6U2VoMEZvUHBvUEdReTJPQkhJRTZfZ0HSAWNBVV95cUxQLVM0VXIzOWFMRHRoQzBibC1KSkc2emtJbkhpQ1hoaURfbWhURkpBa29iTDliS2NraUlKV3NxbGp4d2RzVjI1LWpST0FHeFEwa0dEemhTXzdpcXpvZFZXc0lyelU?oc=5" rel="noopener">경찰, 세무사 수석 여자친구 압수수색…‘AI 커닝’ 공범 의심</a></li><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE5CeDYza3k3RjUxRk80c3pQWnh3b0tXb1NPb0pLMmFvTlI1VThnaS1qWXQtcEdXalZBY0dVZERfMm0tcVp1cWpNaFd4SFUydHZGSDFnTFJBQVczZHdEYnJEejIxWGFsTmpfMEVWVllBN1FYN3d1UUE?oc=5" rel="noopener">경찰, &#x27;세무사 수석&#x27; 연인 압수수색...부정행위 공범 수사</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335346" rel="noopener">산은 &#x27;서울 잔류&#x27; 노조 투쟁? 김민석 등 정치후원·당원 가입 독려</a></h3>
+<p class="lead">한국산업은행 노동조합이 본점의 부산 이전을 막기 위한 정치후원금 캠페인과 정당 가입 운동을 벌인 사실이 내부 자료를 통해 알려졌습니다. 지난해 초 열린 비공개 세미나 자료에 이 같은 내용이 담긴 건데 &quot;산은법 개정을</p>
+<p class="meta"><span class="count">5곳 보도</span><span>YTN · MBC · 채널A 외 2곳</span><span class="when">2시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (4)</summary><ul><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE9zdnFFR0JkTVFDcmdLWkMtQVZWeUhNeGpkV09JMDVqRHJWR1E0WWhoMUt3TFVaUE9kdHJPNmJXdUtCU3k4UjVnbVNWX05GM1duN2VGS1lGemdmQlpXbFJzRzhBZzFiWHFlT3VRTmN1VQ?oc=5" rel="noopener">산업은행 노조, 부산 이전 막으려 특정 정치인 후원 독려</a></li><li><span class="o">MBC</span><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE05ZW44am5EN0NUTDVFM1ZOZGRfOWt0WVV0VjFlSnNTdzc5WWVmMjRsZGIyYWNNZms1WVJFM3E5ZF9fTGFVRWdSY0g1S1huYy13XzZBRzFISjdJdGRiTldRLTgyTUtMc0F4OFRmdzQzc3ZZSE1vWG9GU1dn0gF6QVVfeXFMTWswRmh5NWo0VFU4R0xXMk5OcWFIWjZoSU80bEdHWjRQSkRUakF1NURCeEVzYTdGa0NKN0tiVy0yMlNXcVRyZWhfR3ZteWtfdWxjUmFqYVRLdzZYdkU3WXhLdVJ3SzVMdjN3OV9EZ3FTTE9hRW9qbWRkVGc?oc=5" rel="noopener">&quot;당비 1천 원 내는 게 부산행 막는 것&quot;‥산은 노조, 당원 가입 독려</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFBFVlk1c1k5M2theDY0YnJHRHNmMHRMa1UwSVlwZ0lrYVFwT3VDbWFfT2tSSHFPeURtUlhtREc1Y3ExcFZEbDNIWUtwdUZFU3lmdGJFSmtjYmtjMmxLUkHSAWNBVV95cUxPOFhjbmJVLVdONmM3dmp2cEUyS1AzdWxEbFlaeDRaMDdwWnNES19hY0JySEhFUWxBUF9mX3hLY2JYSXhreTYyYl9HcGg0aURnMGRveFpEbFRxZmxNVE1kUVlqOEE?oc=5" rel="noopener">산은 노조, 부산 이전 반대하며 정당 가입 권유…“법적 문제 없다”</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00009&amp;news_seq_no=5238883" rel="noopener">산은 노조, 지방 이전 막으려 &#x27;정치 후원&#x27;·&#x27;당원 가입&#x27; 독려</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229230029Are" rel="noopener">&#x27;10대 소녀 살해&#x27; 50대 남성 전 연인, 보복살인교사 송치</a></h3>
+<p class="lead">서울 성북구에서 10대 소녀를 살해한 50대 남성에게 살인을 교사한 혐의를 받는 20대 전연인 A씨가 공소청에 넘겨졌습니다. 서울성북경찰서는 오늘(29일) 보복살인 교사, 증거인멸 교사 등 혐의를 받는 A씨를 송치했다고 밝혔습니다.</p>
+<p class="meta"><span class="count">4곳 보도</span><span>연합뉴스TV · 채널A · SBS 외 1곳</span><span class="when">1시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (3)</summary><ul><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1NRjN1Z1doZm9PeUlXYml6R3dNUkFwcnFaS3RWRjRPd0tHQkJvazN2Q1dHcjdHMmxsNzNtSGt4MUhxMmNDTlFLeTUwbGRITWh2dktVcnFnLTM0OVN2X2fSAWNBVV95cUxOWm9ZZFhyalZtYUlUVnZFMzQ3RDR6STNlVjFCTEZBY1ZZOUw5bnU0cEdTVGRZdTV0OVBHRmxvX2lJSGJvdFRmaHEtbkoxbDRIcnRGZjFUVzM5VmNieHMwdEFyU2s?oc=5" rel="noopener">‘성북 10대 살해’ 피의자 전 연인, 보복살인 교사 혐의 송치</a></li><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008914975&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">&#x27;성북 10대 소녀 살인범&#x27; 전 애인 &#x27;보복 살인교사&#x27; 등 혐의 송치</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00009&amp;news_seq_no=5238923" rel="noopener">&#x27;성북 15세 소녀 살인&#x27; 피의자 전 연인, 보복 살인교사 혐의로 송치</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335359" rel="noopener">수사 확대하다 제동…&#x27;조석래 사망&#x27; 영장심의위 개최</a></h3>
+<p class="lead">고 조석래 효성그룹 명예회장의 사망 의혹을 수사하는 경찰이 주치의에 이어 다른 의료진까지 수사를 확대하고 있습니다. 하지만, 추가 압수수색 영장이 반려되면서 제동이 걸렸는데요. 공소청에서는 영장 반려가 적</p>
+<p class="meta"><span class="count">4곳 보도</span><span>연합뉴스TV · SBS · JTBC 외 1곳</span><span class="when">1시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (3)</summary><ul><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229225736Wd0" rel="noopener">&#x27;조석래 사망 의혹&#x27; 영장심의위 열렸지만…또 &quot;압수영장 부적정&quot;</a></li><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915208&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">[단독] &#x27;효성 조석래 사망 의혹&#x27; 영장심의위 &quot;영장 청구 부적정&quot; 결론</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00009&amp;news_seq_no=5238944" rel="noopener">효성 조석래 사망 경위 재수사…영장 심의 결과 &#x27;비공개&#x27;</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335249" rel="noopener">&quot;전라도 좋다&quot; 엿새 뒤 &quot;우덜도 징허게 좋다&quot;…지역 갈등 해소, MZ부터</a></h3>
+<p class="lead">조희대 대법원장 탄핵을 규탄하는 대학가 학생총회가 전국 대학에서 차례로 열리는 가운데, 지역 갈등을 해소하자는 목소리가 잇따라 나왔습니다. 지난 22일 서강대에서 열린 학생총회 자유발언에 나선 한 학생이 &quot;대구 사람</p>
+<p class="meta"><span class="count">4곳 보도</span><span>TV조선 · 채널A · MBN 외 1곳</span><span class="when">3시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (3)</summary><ul><li><span class="o">TV조선</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990245.html" rel="noopener">&quot;억수로 좋다&quot; &quot;징허게 좋아부네&quot;…갈라치기 거부 MZ들의 유쾌한 연대</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5fREdzMjlRemk1YUdvSEJWSk45UWllMXJPeXViZEVjc1BqLTRRT1c3Z0lSX2VmNWFzX0VTOUlhbC1KYXBFNUlURHJJUUV6cVFfN3ZDdEhpVFRNbC1RZ1HSAWNBVV95cUxQeTVwOU5tMVdleE01aW9Ram9iYTg0SHZuQjE2Umt4eEMtV1lxVzN1SC1VMEhOZmhLQUhNR3dqWFZYdVQzbWtOMjFsbmxfUTY2Vm1OdHp1ZlJJUmloc2VTUjUwZlU?oc=5" rel="noopener">“경상도 아그들아 징하게 좋다”</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00009&amp;news_seq_no=5238933" rel="noopener">&quot;우덜도 너희들 징하게 좋다&quot;…서강대생에 화답한 전북대생</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229220940L4k" rel="noopener">&quot;소추권 남용&quot; vs &quot;적법한 소추&quot;…증인 채택도 충돌</a></h3>
+<p class="lead">조희대 대법원장 탄핵심판 첫 변론준비기일에서 양측은 정면으로 맞붙었습니다. 소추권 남용 여부부터 대법관들의 증인 채택까지 곳곳에서 충돌했는데요. 방준혁 기자입니다. [기자] 심판정에 들어서기 전부터 양측의 신경전은 팽팽했습니다.</p>
+<p class="meta"><span class="count">3곳 보도</span><span>SBS · 연합뉴스TV · TV조선</span><span class="when">1시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (2)</summary><ul><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915161&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">소추권 남용 놓고 설전…재판 사항엔 &quot;답변하지 않겠다&quot;</a></li><li><span class="o">TV조선</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990239.html" rel="noopener">&#x27;소추권 남용&#x27; 충돌…&quot;권력분립 어긋나&quot; vs &quot;사법독립과 무관&quot;</a></li></ul></details>
+</article><p class="next"><a href="#world">다음: 국제 ›</a></p></section>
+<section id="world" aria-labelledby="h-world"><h2 id="h-world">국제</h2><article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335379" rel="noopener">&quot;빌어먹을, 항복은 없다&quot; 군복 입고 나타난 쿠바 대통령</a></h3>
+<p class="lead">미국의 공습 직후 쿠바 대통령은 군복을 입고, 미국 대사관 앞에 섰습니다. 거친 표현을 쓰며 결사 항전을 외쳤습니다. 확전은 피하고 자위권을 지키겠다는 뜻도 분명히 했습니다. 쿠바 시위대는 자신들은 미국에</p>
+<p class="meta"><span class="count">6곳 보도</span><span>TV조선 · KBS · MBC 외 3곳</span><span class="when">2시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (5)</summary><ul><li><span class="o">TV조선</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990257.html" rel="noopener">군복 입은 쿠바 대통령 &quot;항복은 없다&quot;…100만 민병대 경계 태세</a></li><li><span class="o">KBS</span><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFBqcS1pcno5RnpnY2pFYkZyMVpwdXdPWm4zVkxWelh4QldjX2puSDF0RlpIT3A0WlFfbzJrekY0d2VSQkJjd2JIMk9kcnF1OWQyYzFxR1E4dzQyQVB2bTVTSE13ZFBCQQ?oc=5" rel="noopener">쿠바, 미국과 단교 선언…군복 입은 대통령 “굴복 없다”</a></li><li><span class="o">MBC</span><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE5wRDlyRW9JVE52RVFVdmRIWGtvNmdXV2hpcnBqcG1YdVdOVklrWExOQVp1Rms1TVlNNmliVmlWc3lkdDRqdXVpQkVCaUZ4RkpaWXgxUlczTUZ3WTFXTENsVWdNTXNaeTQ1bzhCa3ZpUEVXaFZwSUNiMy1B0gF6QVVfeXFMUHE3Q3dnMk1iRGdGQTlnUkVqTzhIdlg2SHZHN3VwZUloSUZYUEZZbnpaMjdIR2dCWEoteUJyWER0YzQyUThOWXV6MGhkOFpXd0VFOHhLWllWZ09NSmhadWhMMGo3dm1DYmYtVEJ3MEpSS3IzV0pZTkllOEE?oc=5" rel="noopener">&quot;항복은 없다&quot; 군복 입은 대통령‥&quot;오늘은 쿠바‥내일은?&quot;</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00008&amp;news_seq_no=5238910" rel="noopener">“항복 없다” 군복 입고 나선 쿠바 대통령…망명 외엔 속수무책?</a></li><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008914423&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">쿠바 대통령 &quot;그 누구도 항복하지 않는다&quot;…미국과 외교관계 단절</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00008&amp;news_seq_no=5238785" rel="noopener">중·러 &quot;미국의 쿠바 공격은 국제법 위반&quot;…안보리 긴급회의 소집</a></h3>
+<p class="lead">중국과 러시아가 미국의 쿠바 공격을 안건으로 하는 유엔 안전보장이사회 긴급회의를 소집하기로 했습니다.현지시각 28일 AFP 통신과 러시아 관영 타스·리아노보스티 통신 등은 주유엔 러시아 대표부를 인용해 유엔 안보리가 미국의 쿠바 공격 다음 날인 29일(현지시각) 오전 10시 중국과 러시아의 요청으로…</p>
+<p class="meta"><span class="count">5곳 보도</span><span>SBS · KBS · 채널A 외 2곳</span><span class="when">7시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (4)</summary><ul><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008914821&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">쿠바 &quot;미국과 단교&quot;…안보리 긴급회의 소집</a></li><li><span class="o">KBS</span><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE9hZFNDUVRsamJZeGpIN3NJTlJEMmx2ZUQ3VFBYQ3RneUd5algxVnFfRmpjMzdyT25FMHo5SDk1eEpMdnlldm9XNF94QUZTZU5LUngtTU8tTGp1amwxT1o2MEpaMjg3UQ?oc=5" rel="noopener">유엔총장 “국제법 위반”…쿠바, 안보리 긴급 소집 요구</a></li><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5DbnBhRTJCSlNPNWNKNzlFaF8xWFFsOUFmYlVQRlJ4MVJxdGltTmVId0FPNDFLUDNNdFMyRDZSUC10bkNUQ2hUQjdkM2RteVprbUdBbTdBdmxfZklMRFHSAWNBVV95cUxOWVdDbUw1bkpIMGxMaTdPd1QzODNIU3I4SnEzWDFFX3ZTMG9ENjRIOHB6eUJ4RVQ3Z0RoSWwxRTFZYi1fTG81NWpHd1VVVW9OQzlhYnp6MWhlZk5Ia08xX0VOazg?oc=5" rel="noopener">중러 요청에 유엔 안보리 긴급회의 소집…美 쿠바 공습 논의</a></li><li><span class="o">MBC</span><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE9ZdWFtaG1TMF9lREFPWlY0Z0JtdkNEOFBRenpuRktUdXBmNmhmOXBZVDRzOHVVY0J3NXJfVkRhb0ZpZXJjY3dOczNSU0RmZG9qd2FXWFZTZTRROFJlSmpnUnZOSklfX1pCTEJaT3ZWdGFhaXV0TXF4eGhjd9IBe0FVX3lxTE1BRWh6UkxsU0l1SmxWdUJBdlg0R0ZDdUlRSERIQV9PbGQ0WFRRNTlkOXNaN0tzRHNPUUYzVjI4SExNNkdWSlFFTTFydk9XbUpIWm02MXE0eDVVYUJ2TjFVaFZiYlQzYUxLaTE2a0ZFYXBXWmNUX0xqeUo3SQ?oc=5" rel="noopener">쿠바, 안보리 소집 요구‥국제사회 규탄 잇따라</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990259.html" rel="noopener">정밀 유도탄 32발 &#x27;쾅쾅쾅&#x27;…아바나 덮친 새벽의 공포</a></h3>
+<p class="lead">미국의 이번 쿠바 공습에는 F35 스텔스 전투기 4대가 동원됐습니다. 정밀 유도탄 32발을 쏴 군사시설을 타격했는데 9분 간의 작전에 새벽 아바나는 공포에 휩싸였습니다.계속해 장혁수 기자입니다. [리포트]아바나 밤하늘에 굉음이 울려 퍼집니다.베란다 너머론 시뻘건 불길에 휩싸인 항구 모습이 보입니다.</p>
+<p class="meta"><span class="count">4곳 보도</span><span>TV조선 · 채널A · SBS 외 1곳</span><span class="when">2시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (3)</summary><ul><li><span class="o">채널A</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1lVXh6S3ppTllqY08xdVdSLVJGRjdlbVBpNHBtaEFCaV9PRGZVTzZEbVRaRWdXUzJLSFlZaEx1WllmMzFnRm9qN1pSRlFXSXB4UUh3RDdXMW1jZ0g3ZVHSAWNBVV95cUxPdjEtS29NbXllQ29XaFVuSjMwdVZqRXJSTmpUWnR0NmNHUC02eHBBR3lkU05FWEV2WGx6cFM0b3J4eUNFX2xQdWFjMGhsTkN6NVhENHNNVXJLeHZZTlJ6dFk4dGc?oc=5" rel="noopener">F-35 넉 대로…칠흑 같은 새벽 정밀 유도탄 32발</a></li><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008914683&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">아바나 새벽 &#x27;쾅쾅쾅&#x27;…쿠바 공습한 날, 이란 해상 드론도 타격</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00008&amp;news_seq_no=5238811" rel="noopener">새벽 1시 57분 F35 띄운 美…&quot;드론·미사일 등 정밀 타격&quot;</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335404" rel="noopener">미얀마 아웅 산 수치 아들, 가수 비에 공연 취소 요청 편지</a></h3>
+<p class="lead">미얀마에서 새해맞이 공연에 출연할 예정인 가수 비(본명 정지훈)가 가택연금 중인 아웅산 수치국가고문의 아들의 출연 취소를 촉구 편지를 받은 것으로 전해졌습니다. 현지시간 29일 AFP 통신에 따르면 수치 고문의 아</p>
+<p class="meta"><span class="count">3곳 보도</span><span>JTBC · TV조선 · 연합뉴스TV</span><span class="when">1시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (2)</summary><ul><li><span class="o">TV조선</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990293.html" rel="noopener">아웅산 수치 아들, 가수 비에 미얀마 &#x27;공연 취소&#x27; 요구</a></li><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/AKR20261229201323HhF" rel="noopener">아웅산 수치 아들, 가수 비 미얀마 공연 취소 요구</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://www.yonhapnewstv.co.kr/news/AKR20261229214002XUT" rel="noopener">&quot;美, 쿠바에 28억원어치 활공폭탄 32발 퍼부은 듯&quot;</a></h3>
+<p class="lead">미국 쿠바 공습 전후 위성사진[로이터=연합뉴스 제공][로이터=연합뉴스 제공] 미군이 이번 쿠바 공습에 대당 9천만 원짜리 소구경 정밀유도폭탄(SDB)을 투하했다는 분석이 나왔습니다.</p>
+<p class="meta"><span class="count">3곳 보도</span><span>MBC · 연합뉴스TV · MBN</span><span class="when">1시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (2)</summary><ul><li><span class="o">MBC</span><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE03R3h1dldqZFJhaTJISWtVVFBOczI2bkVtY2Y5dnE0enFIRXNRaUdSdnlzc2pTdDBRNndBS2pqMHBwSmdKYVROdlVvYmg4ZkJYYVF4UFB3SnhRbFV5T2VPMlA5X3RySkZ2a1FEdlFsYkVHTjBKX0HSAXZBVV95cUxNSkR5Vk9NazNHZC1LdUhlOVpvY2xTdWw3NmwwLVFjS0NFY0R2dWx2YWIyeERieHVubFd3UXBkRmVqSjBVV2pfalBrWVdWd1k3MldCVHBudnl3aTlJUkFaVmJsbTJMNHVoX2VJejM4TFEwYXpubDNR?oc=5" rel="noopener">&quot;美, &#x27;날개 단 활공폭탄&#x27;으로 쿠바 핀셋 타격&quot;‥32발에 28억 원</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00008&amp;news_seq_no=5238776" rel="noopener">새벽 시간 쿠바에 폭탄 32발 투하…트럼프 &quot;보복하면 강력 대응&quot;</a></li></ul></details>
+</article><p class="next"><a href="#life">다음: 생활·문화 ›</a></p></section>
+<section id="life" aria-labelledby="h-life"><h2 id="h-life">생활·문화</h2><article class="story">
+<h3><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990283.html" rel="noopener">서울 한복판 대형 전광판으로 해넘이…&#x27;한국적 타임스스퀘어&#x27;로 성큼</a></h3>
+<p class="lead">서울 광화문의 초대형 전광판들이 도시의 경관은 물론 새해맞이 풍경까지 바꾸고 있습니다. 올해는 처음으로 광화문과 명동 일대의 전광판 16개가 새해의 시작을 알리는 카운트다운 영상을 동시에 선보입니다.‘한국판 타임스스퀘어’로 거듭나고 있는 광화문의 새해맞이 풍경을, 김미선 기자가 미리 전해드립니다.</p>
+<p class="meta"><span>TV조선</span><span class="when">2시간 전</span></p>
+</article>
+<article class="story">
+<h3><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008913949&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">매년 반복되는 녹조 지옥…해답은 &#x27;소똥&#x27;에 있었다?</a></h3>
+<p class="lead">*이 영상은 기후에너지환경부·축산환경관리원의 제작지원을 받았습니다해마다 여름이면 반복되는 4대강 녹조. 정부 조사에 따르면 낙동강에 유입되는 인 성분의 70% 이상이 가축분뇨와 비료에서 비롯됩니다.</p>
+<p class="meta"><span>SBS</span><span class="when">3시간 전</span></p>
+</article>
+<article class="story">
+<h3><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915190&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">세계가 사랑한 디바…조수미, 40년의 여정</a></h3>
+<p class="lead">&#x27;SBS &#x27;를 정확히 밝혀주시기 바랍니다. ■ ■ 진행 : 김종원, 윤태진 앵커■ 조수미 올해는 소프라노 조수미 씨의 세계 무대 데뷔 40년입니다.</p>
+<p class="meta"><span>SBS</span><span class="when">4시간 전</span></p>
+</article>
+<article class="story">
+<h3><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00007&amp;news_seq_no=5238946" rel="noopener">경제 앵커 4인이 전하는 사계절 투자법 &#x27;돈의 계절&#x27;</a></h3>
+<p class="lead">경제방송 현장에서 금융시장의 흐름을 전해 온 앵커 4명이 급변하는 경제 상황에 대응할 수 있는 투자 전략을 책으로 펴냅니다.강민정·고은별·권미란·이은주 앵커가 공동 집필하고 최양오가 감수한 신간 『돈의 계절』이 출간됩니다.</p>
+<p class="meta"><span>MBN</span><span class="when">5시간 전</span></p>
+</article>
+<article class="story">
+<h3><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008914615&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">강유정 &quot;예술활동 증명 제도 불편 해소&quot;…&quot;빠르고 간편하게&quot;</a></h3>
+<p class="meta"><span>SBS</span><span class="when">9시간 전</span></p>
+</article><p class="next"><a href="#ent">다음: 연예 ›</a></p></section>
+<section id="ent" aria-labelledby="h-ent"><h2 id="h-ent">연예</h2><article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335342" rel="noopener">&#x27;산불 의인&#x27; 김민, &#x27;나혼산&#x27; 등 출연료 1000만원 기부</a></h3>
+<p class="lead">배우 김민의 선행이 끝이 없다. 최근 산불 진화에 앞장서며 화제를 모은 김민이 MBC &#x27;나 혼자 산다&#x27; 출연료를 어려운 이웃을 위해 기부했다. 사랑의열매 사회복지공동모금회는 29일 김민이 성금 1000만 원을 기부</p>
+<p class="meta"><span class="count">4곳 보도</span><span>연합뉴스TV · JTBC · KBS 외 1곳</span><span class="when">7시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (3)</summary><ul><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/AKR20261229170413Bf8" rel="noopener">산불 끄더니 기부까지…배우 김민의 &#x27;선행 릴레이&#x27;</a></li><li><span class="o">KBS</span><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE5qeUNuMFhVQVh1ZzFxWjh5MUJXeWZRYXVQQ1lneW9NTTFQdDlhQ01QTnF1c1V6cFdQeWJ3d1dXWHFjNUVkT3lXS1JSY2RrRDB5blUxUW1RVXdreHB2VlF3NGxqYUF5dw?oc=5" rel="noopener">배우 김민, 사랑의열매에 1천만원 기부</a></li><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008914515&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">김민, &#x27;나혼자산다&#x27; 등 출연료 전액 기부…사랑의열매에 1천만 원 쾌척</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335244" rel="noopener">윤여정, 갤럭시코퍼레이션과 전속계약…송강호와 한솥밥</a></h3>
+<p class="lead">배우 윤여정이 갤럭시코퍼레이션과 전속계약을 체결했다. 갤럭시코퍼레이션은 29일 &quot;한국을 넘어 세계가 인정한 배우 윤여정과 함께하게 돼 영광&quot;이라며 &quot;윤여정 배우가 국내외 무대에서 더 자유롭게 활동할 수 있도록 전폭</p>
+<p class="meta"><span class="count">3곳 보도</span><span>SBS · JTBC · YTN</span><span class="when">8시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (2)</summary><ul><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008914720&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">지드래곤·송강호 있는 갤럭시코퍼레이션에 새 식구…윤여정 합류</a></li><li><span class="o">YTN</span><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE9sY2s3VXI0TkhQV2gwM0JpWEEzNlJPdkt2SVdFYWpoM2kzOTdvd2dlcTg2OHlhRWFvcExjQzVlT1p6cl9GLWptb3dxcVFFRmpnUmltb096cnc1Snc0bDJJ?oc=5" rel="noopener">윤여정, 갤럭시코퍼레이션 전속계약…지드래곤·송강호 등과 한솥밥</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335329" rel="noopener">&#x27;가능한 사랑&#x27; 해외 트로피 추가…美·伊서 최우수 국제영화상</a></h3>
+<p class="lead">&#x27;가능한 사랑&#x27;이 해외 비평가협회와 영화제 트로피를 추가했다. 미국 조지아영화비평가협회(GAFCA)는 28일(현지시간) 공식 홈페이지를 통해 넷플릭스 영화 &#x27;가능한 사랑(이창동 감독)&#x27;을 올해 최우수 국제영화상 수</p>
+<p class="meta"><span class="count">2곳 보도</span><span>연합뉴스TV · JTBC</span><span class="when">58분 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (1)</summary><ul><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229232333y9o" rel="noopener">가능한 사랑, 카프리 영화제 &#x27;최우수 국제영화상&#x27;</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335403" rel="noopener">NCT WISH, 데뷔 2년 11개월 만에 고척돔 입성</a></h3>
+<p class="lead">NCT WISH(엔시티 위시)가 2026년 음반과 공연 등 각종 지표에서 자체 최고 기록을 경신한 데 이어, 오는 2027년 1월 첫 고척스카이돔 콘서트로 새해를 연다. NCT WISH는 올 한 해 연초부터 국내외</p>
+<p class="meta"><span class="count">2곳 보도</span><span>JTBC · SBS</span><span class="when">2시간 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (1)</summary><ul><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008914747&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">데뷔 2년 11개월 만에 3회 전석 매진…NCT WISH, 고척돔 입성</a></li></ul></details>
+</article><p class="next"><a href="#sports">다음: 스포츠 ›</a></p></section>
+<section id="sports" aria-labelledby="h-sports"><h2 id="h-sports">스포츠</h2><article class="story">
+<h3><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229233141OSQ" rel="noopener">&quot;구단 해체 협박&quot; vs &quot;총재가 반말·고성&quot;…배구연맹·OK저축은행 정면충돌</a></h3>
+<p class="lead">주말 경기 수 확대를 둘러싼 OK저축은행과 한국배구연맹의 갈등이 극단으로 치닫고 있습니다. 한국배구연맹은 이사회에서 &#x27;구단 해체&#x27;를 언급한 OK저축은행 측에 입장 요구에 나선 가운데, 구단 측은 이호진 연맹 총재를 상벌위원회에 신고하며 맞불을 놓았습니다. 김태욱 기자입니다.</p>
+<p class="meta"><span class="count">5곳 보도</span><span>연합뉴스TV · TV조선 · SBS 외 2곳</span><span class="when">50분 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (4)</summary><ul><li><span class="o">TV조선</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/29/2026122990281.html" rel="noopener">배구연맹·OK저축은행, &#x27;주말 경기 확대&#x27; 갈등 심화…이사회 &#x27;반말 고성&#x27; 논란도</a></li><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915180&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">&#x27;구단 해체&#x27; 발언 파문…KOVO vs OK &#x27;정면충돌&#x27;</a></li><li><span class="o">MBC</span><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE5qQ0RBLWxkRnNuWDBhS0xpc3dKU1J1Q2g2VVp2ZjJ5SjhMMC02bkc0X1Z1UTBfRFNseHhnVjdlM1UxaGR3NkE1NnlfLVVNRFd5Q21UMmxYMTZMcnhpZGVtTFJMd0tpMVdGRzZ5WmZELW95MkwxWkQ5S2JR0gF6QVVfeXFMUHF6RU45S3pFaHBpTFl2YnBpaXEzUERYRE5fUk5aRVU3SmduaGRDUWxRYjU1V01DaWFiWjJwS3czdW1mRS1uX3VRWXd6MEtuUFRpaGtQUG9WQzQ5dmo0a0RNWU9RME8wbGdyeWE3WGZRNlZKLVdoaWlhbXc?oc=5" rel="noopener">배구연맹-OK저축은행 정면 충돌‥&#x27;구단 해체&#x27; 가능성 언급에 대립</a></li><li><span class="o">MBN</span><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00011&amp;news_seq_no=5238938" rel="noopener">&quot;구단 해체로 협박&quot; vs &quot;총재가 반말·고성&quot;…배구연맹·OK배구단 정면충돌</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://news.jtbc.co.kr/article/NB12335358" rel="noopener">황희찬 반전 시작? 샬케 첫 골이 분데스리가 &#x27;12월의 골&#x27;로</a></h3>
+<p class="lead">넉 달 가까이 비판받다가 이렇게 반전될 수도 있나요? 황희찬 선수의 이 득점이 독일 분데스리가 12월의 골로 뽑혔습니다. 그만큼 아름답고 강렬했다는 건데요. 샬케04로 완전이적 가능성도 커지고 있습니다.</p>
+<p class="meta"><span class="count">4곳 보도</span><span>연합뉴스TV · KBS · SBS 외 1곳</span><span class="when">37분 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (3)</summary><ul><li><span class="o">연합뉴스TV</span><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229234348Lmt" rel="noopener">황희찬, 분데스리가 12월 &#x27;이달의 골&#x27; 수상</a></li><li><span class="o">KBS</span><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE1OYl9DYV9vanVLVnhBX19QVzZEZFpHQndhWW1HYVBoNm5rUzVMekZseDRhS3NKbHJoVGlXMWJ6SXlqWHJfRWI3N2NhLUR0Tkp1cnVYOUhOUUVnN2o5c0tLejhTNTZRdw?oc=5" rel="noopener">부활 찬가 황희찬, 분데스리가 이달의 골 선정</a></li><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915182&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">황희찬, 샬케 데뷔골…분데스리가 &#x27;이달의 골&#x27; 수상</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229233454rn2" rel="noopener">광주FC, 이정규 감독 경질…구단 감사도 착수</a></h3>
+<p class="lead">프로축구 광주FC 구단이 이정규 감독을 전격 경질했습니다. 전남광주종합특별시에 따르면 광주FC는 29일 이 감독에 대한 해임을 통보했습니다. 구단주인 민형배 전남광주종합특별시장이 구단 해산을 포함한 쇄신안을 발표한 지 하루 만입니다.</p>
+<p class="meta"><span class="count">3곳 보도</span><span>연합뉴스TV · KBS · SBS</span><span class="when">46분 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (2)</summary><ul><li><span class="o">KBS</span><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE1qVWtwM2x5QnZ2Q05qZGRQclNOLVlQM2phS0pHMnJVMjdXSkJJM3lEYWNRSnUwcmtqZ1VTcHhrYlNZUXNGQ0JwMEtaTjBJZ3hiX180alZfMnladDd6REo2eTJENlhHUWxIR1RQRnl3?oc=5" rel="noopener">광주FC, 이정규 감독 경질…‘구단 운영’ 감사</a></li><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915246&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">&#x27;광주FC 해산 가능성&#x27; 언급 하루 만에 감독 경질…전훈 취소·감사 착수까지</a></li></ul></details>
+</article>
+<article class="story">
+<h3><a href="https://www.yonhapnewstv.co.kr/news/MYH20261229233821S91" rel="noopener">임대 꼬리표 뗀 수원 정호연…이정효와 K리그1서 새 도전</a></h3>
+<p class="lead">프로축구 수원 삼성이 올 시즌 임대 선수로 뛰며 K리그1 복귀에 힘을 보탠 미드필더 정호연을 완전 영입했습니다. 광주FC 출신인 정호연은 2023년 K리그1 영플레이어상을 받았고, 항저우 아시안게임 금메달도 목에 걸었습니다.</p>
+<p class="meta"><span class="count">2곳 보도</span><span>연합뉴스TV · SBS</span><span class="when">43분 전</span></p>
+<details><summary>다른 곳은 이렇게 썼어요 (1)</summary><ul><li><span class="o">SBS</span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008913971&amp;plink=RSSLINK&amp;cooper=RSSREADER" rel="noopener">&#x27;1부 복귀&#x27; 수원, &#x27;이정효 애제자&#x27; 정호연 완전이적 영입</a></li></ul></details>
+</article><p class="next"><a href="#top">처음으로: 오늘의 주요 뉴스 ›</a></p></section>
+<footer>
+<h2>지난 아침 뉴스</h2>
+<div class="days"><a href="../">오늘</a><a href="2026-12-30.html" aria-current="page">12/30 (수)</a><a href="2026-12-29.html">12/29 (화)</a><a href="2026-12-28.html">12/28 (월)</a><a href="2026-12-27.html">12/27 (일)</a><a href="2026-12-26.html">12/26 (토)</a><a href="2026-12-25.html">12/25 (금)</a><a href="2026-12-24.html">12/24 (목)</a><a href="2026-12-23.html">12/23 (수)</a><a href="2026-12-22.html">12/22 (화)</a><a href="2026-12-21.html">12/21 (월)</a><a href="2026-12-20.html">12/20 (일)</a><a href="2026-12-19.html">12/19 (토)</a><a href="2026-12-18.html">12/18 (금)</a><a href="2026-12-17.html">12/17 (목)</a></div>
+<p>‘N곳 보도’는 같은 사건을 다룬 방송사 수예요. 섹션마다 많이 보도된 순서로 놓았어요. 같은 사건인지는 제목의 뜻과 글자를 함께 비교해서 정해요.</p>
+<p>요약은 각 방송사가 RSS에 실은 첫 문장이에요. KBS·MBC·YTN·채널A는 공개 RSS가 없어 구글 뉴스 검색으로 받아서, 그 기사만 있는 사건은 요약이 없어요.</p>
+<p>출처: KBS · MBC · YTN · 채널A · SBS · JTBC · 연합뉴스TV · MBN · TV조선</p>
+<p>RSS 앱으로도 보려면 <a href="../feeds.opml">출처 목록(OPML)</a>을 가져가세요.</p>
+</footer>
+</div>
+<script>
+(function(){
+  var links = document.querySelectorAll('nav.jump a');
+  var secs = document.querySelectorAll('.wrap > section');
+  var head = document.querySelector('.wrap > header');
+  if (!links.length || !secs.length) return;
+  document.body.classList.add('tabs');
+  function show(id, jump){
+    var hit = null;
+    for (var i = 0; i < secs.length; i++) if (secs[i].id === id) hit = secs[i];
+    if (!hit) { hit = secs[0]; jump = false; }
+    for (var k = 0; k < secs.length; k++) secs[k].classList.toggle('on', secs[k] === hit);
+    for (var j = 0; j < links.length; j++){
+      var a = links[j];
+      if (a.getAttribute('href') === '#' + hit.id){
+        a.setAttribute('aria-current', 'page');
+        a.parentNode.scrollLeft = a.offsetLeft - (a.parentNode.clientWidth - a.offsetWidth) / 2;
+      } else a.removeAttribute('aria-current');
+    }
+    // 아래로 내려가 있었으면 새 섹션의 첫 기사가 보이도록 버튼 줄 바로 아래로 올린다
+    var top = head.getBoundingClientRect().bottom + window.pageYOffset;
+    if (jump || window.pageYOffset > top) window.scrollTo(0, Math.min(window.pageYOffset, top));
+  }
+  window.addEventListener('hashchange', function(){ show(location.hash.slice(1), true); });
+  show(location.hash.slice(1), false);
+  const input = document.querySelector('#findStory');
+  const stories = Array.from(document.querySelectorAll('.story'), el => ({
+    el, text: el.textContent.toLowerCase()
+  }));
+  function search(){
+    const query = input.value.trim().toLowerCase();
+    const words = query.split(/\s+/);
+    document.body.classList.toggle('searching', !!query);
+    let count = 0;
+    for (const { el, text } of stories) {
+      el.hidden = !words.every(word => text.includes(word));
+      if (!el.hidden) count++;
+    }
+    for (const section of secs) {
+      section.hidden = !!query && !section.querySelector('.story:not([hidden])');
+    }
+    document.querySelector('#matches').textContent = !query ? '' :
+      count ? `전체 섹션에서 ${count}건을 찾았어요.` : '결과가 없어요. 다른 단어로 검색해 보세요.';
+  }
+  input.hidden = false;
+  input.addEventListener('input', search);
+  window.addEventListener('pageshow', search);
+})();
+</script>
+</body>
+</html>
